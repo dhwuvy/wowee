@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MCQ Practice</title>
+  <title>Study Notes, Diagrams & Practice</title>
   
   <script>
     window.MathJax = {
@@ -18,10 +18,10 @@
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 650px;
+      max-width: 700px;
       margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.5;
+      padding: 0 20px 80px 20px;
+      line-height: 1.6;
       color: #111;
       background: #fff;
     }
@@ -175,19 +175,100 @@
       font-size: 14px;
       color: #666;
     }
-    
+
+    /* Study Notes & Section Diagram Styles */
+    .notes-page-container h2 {
+      margin-top: 0;
+      color: #1f2937;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .notes-section {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .notes-section h3 {
+      margin-top: 0;
+      color: #374151;
+      font-size: 1.15rem;
+    }
+
+    .notes-body {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .notes-body ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    .notes-body li {
+      margin-bottom: 8px;
+    }
+
+    .cloze-select {
+      padding: 4px 8px;
+      font-size: 15px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      background: #fff;
+      margin: 0 4px;
+      cursor: pointer;
+    }
+
+    .select-correct {
+      border: 2px solid #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .select-incorrect {
+      border: 2px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c;
+    }
+
+    .floating-check-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #4f46e5;
+      color: white;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 9999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      z-index: 1000;
+      display: none;
+    }
+
+    .floating-check-btn:hover {
+      background-color: #4338ca;
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
 
   <div class="topic-bar">
-    <label for="topic-select"><strong>Select Topic:</strong></label>
+    <label for="topic-select"><strong>Select Study Topic:</strong></label>
     <select id="topic-select" onchange="switchTopic(this.value)"></select>
   </div>
 
   <div id="quiz-container">
     <div class="header">
-      <span id="progress">Question 1</span>
+      <span id="progress">Section 1</span>
       <span id="score">Score: 0/0</span>
     </div>
 
@@ -196,22 +277,23 @@
     <div id="feedback" class="feedback"></div>
 
     <div class="controls">
-      <button id="reset-btn" class="btn btn-secondary" onclick="resetQuiz()">New Problem Set</button>
-      <button id="next-btn" class="btn" onclick="nextQuestion()" disabled>Next Question</button>
+      <button id="reset-btn" class="btn btn-secondary" onclick="resetQuiz()">Restart Guide</button>
+      <button id="next-btn" class="btn" onclick="nextQuestion()" disabled>Next Section</button>
     </div>
   </div>
 
   <div id="completed-container" class="completed-box" style="display: none;">
-    <h2>Topic Completed!</h2>
+    <h2>Guide Completed!</h2>
     <p id="final-score" style="font-size: 20px;"></p>
-    <button class="btn" onclick="resetQuiz()">Generate New Set</button>
+    <button class="btn" onclick="resetQuiz()">Review Again</button>
   </div>
+
+  <!-- Floating Corner Check Button for Notes -->
+  <button id="corner-check-btn" class="floating-check-btn" onclick="checkClozeAnswers()">Check Answers</button>
 
   <!-- LOAD THE EXTERNAL QUESTION BANK -->
   <script src="questions.js"></script>
 
-  <!-- APP ENGINE LOGIC -->
-  <!-- APP ENGINE LOGIC -->
 <script>
   const QUESTIONS_PER_BATCH = 10;
 
@@ -282,25 +364,70 @@
     if (!q) return;
 
     document.getElementById('progress').textContent =
-      `Question ${questionOffset + currentIndex + 1} of ${shuffledDefinitions.length}`;
+      `Guide Page ${questionOffset + currentIndex + 1} of ${shuffledDefinitions.length}`;
 
     document.getElementById('score').textContent =
       `Score: ${score}/${answeredCount}`;
-
-    document.getElementById('question').innerHTML = q.question;
 
     const feedbackEl = document.getElementById('feedback');
     feedbackEl.className = 'feedback';
     feedbackEl.style.display = 'none';
     feedbackEl.innerHTML = '';
 
-    document.getElementById('next-btn').disabled = true;
-    optionSelected = false;
-
+    const cornerBtn = document.getElementById('corner-check-btn');
+    const nextBtn = document.getElementById('next-btn');
     const optionsContainer = document.getElementById('options');
     optionsContainer.innerHTML = '';
 
-    if (q.type === 'text') {
+    if (q.type === 'notes-page') {
+      cornerBtn.style.display = 'block';
+      nextBtn.disabled = false;
+
+      document.getElementById('question').innerHTML = '';
+
+      let pageHtml = `<div class="notes-page-container"><h2>${q.title}</h2>`;
+
+      q.sections.forEach(sec => {
+        let secContent = sec.htmlContent;
+        sec.blanks.forEach(blank => {
+          let optionsHtml = `<option value="" disabled selected>-- select --</option>`;
+          blank.options.forEach(opt => {
+            optionsHtml += `<option value="${opt}">${opt}</option>`;
+          });
+          const selectHtml = `<select class="cloze-select" data-correct="${blank.correct}">${optionsHtml}</select>`;
+          secContent = secContent.replace(`{{${blank.id}}}`, selectHtml);
+        });
+
+        // Render image if the section specifies one
+        let imageHtml = "";
+        if (sec.image) {
+          imageHtml = `
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="${sec.image}" alt="${sec.caption || ''}" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e5e7eb;" />
+              ${sec.caption ? `<p style="font-size: 14px; color: #666; margin-top: 6px;"><em>${sec.caption}</em></p>` : ''}
+            </div>
+          `;
+        }
+
+        pageHtml += `
+          <div class="notes-section">
+            <h3>${sec.heading}</h3>
+            ${imageHtml}
+            <div class="notes-body">${secContent}</div>
+          </div>
+        `;
+      });
+
+      pageHtml += `</div>`;
+      optionsContainer.innerHTML = pageHtml;
+      optionSelected = true;
+
+    } else if (q.type === 'text') {
+      cornerBtn.style.display = 'none';
+      document.getElementById('question').innerHTML = q.question;
+      nextBtn.disabled = true;
+      optionSelected = false;
+
       const form = document.createElement('form');
       form.className = 'options';
 
@@ -311,14 +438,11 @@
       input.placeholder = q.placeholder || 'Enter your answer';
       input.autocomplete = 'off';
       input.spellcheck = false;
-      input.setAttribute('autocapitalize', 'none');
-      input.setAttribute('aria-label', 'Your answer');
       input.required = true;
 
       const hint = document.createElement('p');
       hint.className = 'input-hint';
-      hint.textContent = q.hint ||
-        'Enter three letters using u, d, and s. Order does not matter.';
+      hint.textContent = q.hint || '';
 
       const submitButton = document.createElement('button');
       submitButton.id = 'submit-answer';
@@ -327,7 +451,6 @@
       submitButton.textContent = 'Check Answer';
 
       form.append(input, hint, submitButton);
-
       form.addEventListener('submit', event => {
         event.preventDefault();
         submitTypedAnswer();
@@ -335,13 +458,17 @@
 
       optionsContainer.appendChild(form);
       input.focus();
+
     } else {
+      cornerBtn.style.display = 'none';
+      document.getElementById('question').innerHTML = q.question;
+      nextBtn.disabled = true;
+      optionSelected = false;
+
       q.options.forEach((optText, index) => {
         const button = document.createElement('button');
         button.className = 'option-btn';
-        button.innerHTML =
-          `${String.fromCharCode(65 + index)}. ${optText}`;
-
+        button.innerHTML = `${String.fromCharCode(65 + index)}. ${optText}`;
         button.onclick = () => selectOption(index);
         optionsContainer.appendChild(button);
       });
@@ -350,19 +477,49 @@
     typesetMath();
   }
 
-  function checkQuarkAnswer(userAnswer, correctAnswer) {
+  // Only checks dropdowns that the user has actually answered/selected
+  function checkClozeAnswers() {
+    const selects = document.querySelectorAll('.cloze-select');
+    let checkedCount = 0;
+    let allFilledCorrect = true;
+
+    selects.forEach(select => {
+      const userChoice = select.value;
+      const correctChoice = select.getAttribute('data-correct');
+
+      select.classList.remove('select-correct', 'select-incorrect');
+
+      if (userChoice && userChoice !== "") {
+        checkedCount++;
+        if (userChoice === correctChoice) {
+          select.classList.add('select-correct');
+        } else {
+          select.classList.add('select-incorrect');
+          allFilledCorrect = false;
+        }
+      }
+    });
+
+    const feedbackEl = document.getElementById('feedback');
+    feedbackEl.style.display = 'block';
+
+    if (checkedCount === 0) {
+      feedbackEl.className = 'feedback show incorrect-bg';
+      feedbackEl.innerHTML = '<strong>Please fill out at least one dropdown before checking!</strong>';
+    } else if (allFilledCorrect) {
+      feedbackEl.className = 'feedback show correct-bg';
+      feedbackEl.innerHTML = `<strong>Great job! All ${checkedCount} answered blanks are correct.</strong>`;
+    } else {
+      feedbackEl.className = 'feedback show incorrect-bg';
+      feedbackEl.innerHTML = '<strong>Some of your filled answers are incorrect. Check the highlighted boxes and try again.</strong>';
+    }
+  }
+
+  function checkTypedAnswer(userAnswer, question) {
+    const expected = String(question.correctAnswer);
     const normalize = value =>
-      value.toLowerCase().replace(/\s+/g, '');
-
-    const entered = normalize(userAnswer);
-    const expected = normalize(correctAnswer);
-
-    if (!/^[uds]{3}$/.test(entered)) return false;
-
-    const sortLetters = value =>
-      value.split('').sort().join('');
-
-    return sortLetters(entered) === sortLetters(expected);
+      String(value).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
+    return normalize(userAnswer) === normalize(expected);
   }
 
   function finishAnswer(isCorrect, explanation) {
@@ -375,7 +532,6 @@
       `Score: ${score}/${answeredCount}`;
 
     const feedbackEl = document.getElementById('feedback');
-
     feedbackEl.style.display = 'block';
     feedbackEl.className = isCorrect
       ? 'feedback show correct-bg'
@@ -394,18 +550,13 @@
 
   function selectOption(selectedIndex) {
     const q = activeQuestions[currentIndex];
-
-    if (!q || optionSelected || q.type === 'text') return;
+    if (!q || optionSelected || q.type === 'notes-page' || q.type === 'text') return;
 
     const isCorrect = selectedIndex === q.answer;
-
-    const buttons = document.querySelectorAll(
-      '#options .option-btn'
-    );
+    const buttons = document.querySelectorAll('#options .option-btn');
 
     buttons.forEach((button, index) => {
       button.disabled = true;
-
       if (index === q.answer) {
         button.classList.add('correct');
       } else if (index === selectedIndex) {
@@ -418,31 +569,20 @@
 
   function submitTypedAnswer() {
     const q = activeQuestions[currentIndex];
-
     if (!q || optionSelected || q.type !== 'text') return;
 
     const input = document.getElementById('typed-answer');
-
     if (!input.value.trim()) {
       input.focus();
       return;
     }
 
-    const isCorrect = checkQuarkAnswer(
-      input.value,
-      q.correctAnswer
-    );
-
+    const isCorrect = checkTypedAnswer(input.value, q);
     input.disabled = true;
     input.classList.add(isCorrect ? 'correct' : 'incorrect');
-
     document.getElementById('submit-answer').disabled = true;
 
-    finishAnswer(
-      isCorrect,
-      q.explanation ||
-        `The correct composition is $${q.correctAnswer}$.`
-    );
+    finishAnswer(isCorrect, q.explanation || `The correct answer is ${q.correctAnswer}.`);
   }
 
   function nextQuestion() {
@@ -462,18 +602,16 @@
   }
 
   function showCompletionScreen() {
-    document.getElementById('quiz-container').style.display =
-      'none';
-
-    document.getElementById('completed-container').style.display =
-      'block';
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('completed-container').style.display = 'block';
+    document.getElementById('corner-check-btn').style.display = 'none';
 
     const percentage = answeredCount
       ? Math.round((score / answeredCount) * 100)
       : 0;
 
     document.getElementById('final-score').textContent =
-      `You scored ${score} / ${answeredCount} (${percentage}%) in ${currentTopic}.`;
+      `You have finished reviewing this study guide!`;
   }
 
   function resetQuiz() {
@@ -484,11 +622,8 @@
 
     loadQuestionsForTopic();
 
-    document.getElementById('quiz-container').style.display =
-      'block';
-
-    document.getElementById('completed-container').style.display =
-      'none';
+    document.getElementById('quiz-container').style.display = 'block';
+    document.getElementById('completed-container').style.display = 'none';
 
     if (activeQuestions.length === 0) {
       showCompletionScreen();
@@ -497,54 +632,6 @@
 
     renderQuestion();
   }
-
-  document.addEventListener('keydown', event => {
-    if (event.repeat || event.isComposing) return;
-
-    const quizVisible =
-      document.getElementById('quiz-container').style.display !==
-      'none';
-
-    if (!quizVisible) return;
-
-    const target = event.target;
-
-    if (
-      target instanceof Element &&
-      target.closest(
-        'input, textarea, select, button, [contenteditable="true"]'
-      )
-    ) {
-      return;
-    }
-
-    const q = activeQuestions[currentIndex];
-    if (!q) return;
-
-    const key = event.key.toUpperCase();
-
-    if (
-      q.type !== 'text' &&
-      !optionSelected &&
-      ['A', 'B', 'C', 'D'].includes(key)
-    ) {
-      const optionIndex = key.charCodeAt(0) - 65;
-      const buttons = document.querySelectorAll(
-        '#options .option-btn'
-      );
-
-      if (buttons[optionIndex]) {
-        event.preventDefault();
-        selectOption(optionIndex);
-      }
-    } else if (
-      optionSelected &&
-      (event.key === ' ' || event.key === 'Enter')
-    ) {
-      event.preventDefault();
-      nextQuestion();
-    }
-  });
 
   populateTopicDropdown();
   resetQuiz();

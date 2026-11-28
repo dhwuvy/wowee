@@ -17,6 +17,7 @@ function makeQuestion(questionText, correctAnswer, wrongAnswers, explanationText
   const allChoices = [correctAnswer, ...wrongAnswers];
   const shuffled = shuffleArray(allChoices);
   return {
+    type: "mcq",
     question: questionText,
     options: shuffled,
     answer: shuffled.indexOf(correctAnswer),
@@ -24,231 +25,64 @@ function makeQuestion(questionText, correctAnswer, wrongAnswers, explanationText
   };
 }
 
+// Helper to build a comprehensive single-page study notes guide supporting text, LaTeX, and optional images per section
+function makeNotesPage(title, sectionsConfig) {
+  return {
+    type: "notes-page",
+    title: title,
+    sections: sectionsConfig.map(sec => ({
+      heading: sec.heading,
+      htmlContent: sec.content,
+      image: sec.image || null,
+      caption: sec.caption || null,
+      blanks: sec.blanks.map(blank => ({
+        id: blank.id,
+        correct: blank.correctAnswer,
+        options: shuffleArray([blank.correctAnswer, ...blank.wrongOptions])
+      }))
+    }))
+  };
+}
+
 // =========================================================
-// YOUR TOPIC BANK
-// Add all static problems and dynamic problem generators directly here.
-// Everything is an inline arrow function () => ... so numbers 
-// AND choice orders (A, B, C, D) are freshly shuffled on every restart.
+// YOUR TOPIC BANK (Single-Page Study Notes with Diagrams)
 // =========================================================
 const topicDefinitions = {
-"Nitrogen Cycle": [
-    () => makeQuestion(
-      "Approximately what percentage of Earth's atmosphere is nitrogen gas?",
-      "78%",
-      ["21%", "50%", "95%"],
-      "Nitrogen gas makes up approximately 78% of Earth's atmosphere."
-    ),
-
-    () => makeQuestion(
-      "Why can most organisms not directly use atmospheric nitrogen gas?",
-      "The triple bond in N2 is very difficult to break.",
+"Biology Study Guide": [
+    makeNotesPage(
+      "Biology",
       [
-        "Nitrogen gas is too heavy to enter cells.",
-        "Nitrogen gas is poisonous to all plants.",
-        "Nitrogen gas dissolves too quickly in water."
-      ],
-      "Atmospheric N2 has a very strong triple bond, making it difficult for most organisms to break and use directly."
-    ),
-
-    () => makeQuestion(
-      "What is the process that converts nitrogen gas into ammonia called?",
-      "Nitrogen fixation",
-      ["Nitrification", "Ammonification", "Denitrification"],
-      "Nitrogen fixation converts atmospheric nitrogen gas into ammonia."
-    ),
-
-    () => makeQuestion(
-      "Which organisms carry out nitrogen fixation?",
-      "Nitrogen-fixing bacteria",
-      [
-        "Only animals",
-        "Only flowering plants",
-        "Only decomposers such as fungi"
-      ],
-      "Nitrogen-fixing bacteria convert atmospheric N2 into ammonia."
-    ),
-
-    () => makeQuestion(
-      "What is the correct chemical change represented by nitrogen fixation?",
-      "N2 → NH3",
-      ["NH3 → N2", "NH4+ → NO3-", "NO3- → N2"],
-      "Nitrogen fixation converts nitrogen gas into ammonia: N2 → NH3."
-    ),
-
-    () => makeQuestion(
-      "What is assimilation in the nitrogen cycle?",
-      "The uptake and use of nitrogen compounds by plants",
-      [
-        "The conversion of nitrate back into nitrogen gas",
-        "The breakdown of dead organisms into ammonium",
-        "The oxidation of ammonium into nitrate"
-      ],
-      "Assimilation occurs when plants absorb nitrogen compounds, such as ammonia or nitrate, and incorporate them into biological molecules."
-    ),
-
-    () => makeQuestion(
-      "Which form of nitrogen can plants take up during assimilation after nitrogen fixation?",
-      "Ammonia",
-      [
-        "Nitrogen gas",
-        "Atmospheric oxygen",
-        "Solid carbon"
-      ],
-      "Ammonia produced by nitrogen-fixing bacteria can be taken up by plants during assimilation."
-    ),
-
-    () => makeQuestion(
-      "What occurs during nitrification?",
-      "Ammonium is oxidized into nitrate.",
-      [
-        "Nitrogen gas is converted into ammonia.",
-        "Nitrate is converted back into nitrogen gas.",
-        "Dead organisms are broken down into ammonium."
-      ],
-      "Nitrification is the bacterial oxidation of ammonium into nitrate."
-    ),
-
-    () => makeQuestion(
-      "Which nitrogen compound is produced by nitrification and used by plants in assimilation?",
-      "Nitrate",
-      ["Nitrogen gas", "Ammonia", "Protein"],
-      "Nitrification produces nitrate, which plants can absorb and assimilate."
-    ),
-
-    () => makeQuestion(
-      "How does nitrogen move from plants to animals?",
-      "Animals obtain nitrogen by eating plants or other animals.",
-      [
-        "Animals absorb nitrogen directly from the atmosphere.",
-        "Animals fix nitrogen gas into ammonia.",
-        "Animals convert nitrate into nitrogen gas."
-      ],
-      "Plants incorporate nitrogen into their tissues, and animals obtain that nitrogen by eating plants or other animals."
-    ),
-
-    () => makeQuestion(
-      "What happens to nitrogen in an animal's body after it dies?",
-      "Decomposers return it to the soil through ammonification.",
-      [
-        "It immediately becomes atmospheric nitrogen gas.",
-        "It is converted directly into nitrate by plants.",
-        "It remains locked in the animal's body forever."
-      ],
-      "When an organism dies, decomposers break down its nitrogen-containing compounds and return nitrogen to the soil through ammonification."
-    ),
-
-    () => makeQuestion(
-      "What is ammonification?",
-      "The conversion of organic nitrogen from dead organisms into ammonium or ammonia.",
-      [
-        "The conversion of nitrogen gas into ammonia",
-        "The conversion of ammonium into nitrate",
-        "The conversion of nitrate into nitrogen gas"
-      ],
-      "Ammonification is the decomposition process that converts organic nitrogen from dead organisms and waste into ammonium or ammonia."
-    ),
-
-    () => makeQuestion(
-      "What occurs during denitrification?",
-      "Bacteria convert nitrates into nitrogen gas.",
-      [
-        "Bacteria convert nitrogen gas into ammonia.",
-        "Bacteria convert ammonium into nitrate.",
-        "Plants absorb nitrate from the soil."
-      ],
-      "Denitrifying bacteria convert nitrates back into nitrogen gas, returning it to the atmosphere."
-    ),
-
-    () => makeQuestion(
-      "Which chemical change represents denitrification?",
-      "NO3- → N2",
-      ["N2 → NH3", "NH4+ → NO3-", "NH3 → NH4+"],
-      "Denitrification converts nitrate into nitrogen gas: NO3- → N2."
-    ),
-
-    () => makeQuestion(
-      "Why can denitrification reduce soil fertility?",
-      "It removes usable nitrate from the soil.",
-      [
-        "It adds excess ammonia to the soil.",
-        "It increases the amount of nitrate available to plants.",
-        "It creates more nitrogen-fixing bacteria."
-      ],
-      "Denitrification converts nitrate, a form plants can use, back into nitrogen gas, reducing the nitrogen available in the soil."
-    ),
-
-    () => makeQuestion(
-      "Which sequence correctly shows part of the nitrogen cycle?",
-      "Nitrogen fixation → assimilation → ammonification → nitrification → denitrification",
-      [
-        "Nitrogen fixation → denitrification → assimilation → ammonification",
-        "Ammonification → nitrogen fixation → denitrification → assimilation",
-        "Denitrification → nitrification → nitrogen fixation → ammonification"
-      ],
-      "A major pathway moves from nitrogen fixation to assimilation, then through ammonification and nitrification, and finally denitrification returns nitrogen gas to the atmosphere."
-    ),
-
-    () => makeQuestion(
-      "Which process returns nitrogen from the soil to the atmosphere?",
-      "Denitrification",
-      ["Nitrogen fixation", "Nitrification", "Assimilation"],
-      "Denitrification converts soil nitrate into atmospheric nitrogen gas."
-    ),
-
-    () => makeQuestion(
-      "Which process adds newly usable nitrogen to the soil from the atmosphere?",
-      "Nitrogen fixation",
-      ["Denitrification", "Ammonification", "Nitrification"],
-      "Nitrogen fixation converts atmospheric nitrogen gas into ammonia, making nitrogen available to organisms."
-    ),
-
-    () => makeQuestion(
-      "Which process converts ammonium into nitrate?",
-      "Nitrification",
-      ["Nitrogen fixation", "Denitrification", "Ammonification"],
-      "Nitrification oxidizes ammonium into nitrate."
-    ),
-
-    () => makeQuestion(
-      "Which process breaks down dead organisms and returns nitrogen to the soil?",
-      "Ammonification",
-      ["Nitrogen fixation", "Nitrification", "Denitrification"],
-      "Ammonification decomposes organic nitrogen from dead organisms into ammonium or ammonia in the soil."
-    ),
-
-    () => makeQuestion(
-      "Which form of nitrogen is most directly produced by nitrogen-fixing bacteria?",
-      "Ammonia",
-      ["Nitrate", "Nitrogen gas", "Atmospheric oxygen"],
-      "Nitrogen-fixing bacteria convert nitrogen gas into ammonia."
-    ),
-
-    () => makeQuestion(
-      "Which form of nitrogen is most directly produced by nitrifying bacteria?",
-      "Nitrate",
-      ["Ammonia", "Nitrogen gas", "Organic protein"],
-      "Nitrifying bacteria oxidize ammonium into nitrate."
-    ),
-
-    () => makeQuestion(
-      "Which form of nitrogen is most directly produced by denitrifying bacteria?",
-      "Nitrogen gas",
-      ["Ammonia", "Nitrate", "Ammonium"],
-      "Denitrifying bacteria convert nitrate into nitrogen gas."
-    ),
-
-    () => makeQuestion(
-      "Which process would most likely decrease the amount of nitrate available to plants?",
-      "Denitrification",
-      ["Nitrogen fixation", "Nitrification", "Assimilation"],
-      "Denitrification converts nitrate into nitrogen gas, reducing nitrate availability in the soil."
-    ),
-
-    () => makeQuestion(
-      "Which process would most likely increase the amount of nitrate available to plants?",
-      "Nitrification",
-      ["Denitrification", "Nitrogen fixation", "Ammonification"],
-      "Nitrification converts ammonium into nitrate, a form plants can assimilate."
+        {
+          heading: "Cell Cycle",
+          image: "metaphase.png",
+          caption: "Image of a cell in metaphase",
+          content: `
+            <ul>
+              <li><strong>Label A:</strong> The protein fibers made of {{6}} that extend from the spindle poles, attach to chromosomes, and pull {{7}} apart toward opposite ends of the cell are the {{1}}.</li>
+              <li><strong>Label B:</strong> The condensed structures of DNA wrapped around {{8}} proteins that carry genetic information are the {{2}}. Each one is copied during {{9}} and appears X-shaped, made of two {{10}}, before division.</li>
+              <li><strong>Label C:</strong> The constricted region where two sister chromatids are joined together is the {{3}}. It is also the site where the kinetochore assembles.</li>
+              <li><strong>Label D:</strong> The microtubule-organizing center of animal cells is the {{4}}. It contains a pair of {{11}}, duplicates during {{12}}, and the two copies move to opposite poles to form the {{13}}.</li>
+              <li><strong>Label E:</strong> The protein structure that assembles on the centromere of each sister chromatid is the {{5}}. Spindle microtubules attach to it, and it helps pull the chromatids apart during {{14}}.</li>
+            </ul>
+          `,
+          blanks: [
+            { id: 1, correctAnswer: "spindle fibers", wrongOptions: ["chromatids", "cleavage furrow", "nuclear envelope"] },
+            { id: 2, correctAnswer: "chromosomes", wrongOptions: ["ribosomes", "centrioles", "nucleoli"] },
+            { id: 3, correctAnswer: "centromere", wrongOptions: ["telomere", "kinetochore", "centrosome"] },
+            { id: 4, correctAnswer: "centrosome", wrongOptions: ["centromere", "kinetochore", "golgi apparatus"] },
+            { id: 5, correctAnswer: "kinetochore", wrongOptions: ["centromere", "spindle pole", "chromatid"] },
+            { id: 6, correctAnswer: "microtubules", wrongOptions: ["microfilaments", "intermediate filaments", "histones"] },
+            { id: 7, correctAnswer: "sister chromatids", wrongOptions: ["homologous chromosomes", "daughter cells", "centrioles"] },
+            { id: 8, correctAnswer: "histone", wrongOptions: ["tubulin", "actin", "ribosomal"] },
+            { id: 9, correctAnswer: "S phase", wrongOptions: ["G1 phase", "G2 phase", "M phase"] },
+            { id: 10, correctAnswer: "sister chromatids", wrongOptions: ["homologous chromosomes", "daughter cells", "centromeres"] },
+            { id: 11, correctAnswer: "centrioles", wrongOptions: ["centromeres", "ribosomes", "kinetochores"] },
+            { id: 12, correctAnswer: "interphase", wrongOptions: ["prophase", "telophase", "cytokinesis"] },
+            { id: 13, correctAnswer: "spindle", wrongOptions: ["cleavage furrow", "nuclear envelope", "metaphase plate"] },
+            { id: 14, correctAnswer: "anaphase", wrongOptions: ["prophase", "metaphase", "telophase"] }
+          ]
+        }
+      ]
     )
 ],
 "SI Units": [
@@ -387,6 +221,624 @@ const topicDefinitions = {
       `Use dimensional analysis: multiplication adds exponents, division subtracts them, squaring doubles them, and a square root halves them. Therefore, the expression has SI base units ${correct}.`
     );
   },
+],
+"Polyatomic Ions": [
+  ...[
+    // Positive ions
+    {
+      name: "Ammonium",
+      formula: "NH4",
+      charge: "+"
+    },
+    {
+      name: "Hydronium",
+      formula: "H3O",
+      charge: "+"
+    },
+
+    // Common negative ions
+    {
+      name: "Hydroxide",
+      formula: "OH",
+      charge: "-"
+    },
+    {
+      name: "Nitrate",
+      formula: "NO3",
+      charge: "-"
+    },
+    {
+      name: "Nitrite",
+      formula: "NO2",
+      charge: "-"
+    },
+    {
+      name: "Acetate",
+      formula: "C2H3O2",
+      charge: "-"
+    },
+
+    // Carbon-containing ions
+    {
+      name: "Carbonate",
+      formula: "CO3",
+      charge: "2-"
+    },
+    {
+      name: "Hydrogen carbonate (bicarbonate)",
+      formula: "HCO3",
+      charge: "-"
+    },
+
+    // Sulfur-containing ions
+    {
+      name: "Sulfate",
+      formula: "SO4",
+      charge: "2-"
+    },
+    {
+      name: "Sulfite",
+      formula: "SO3",
+      charge: "2-"
+    },
+    {
+      name: "Hydrogen sulfate (bisulfate)",
+      formula: "HSO4",
+      charge: "-"
+    },
+
+    // Phosphorus-containing ions
+    {
+      name: "Phosphate",
+      formula: "PO4",
+      charge: "3-"
+    },
+    {
+      name: "Hydrogen phosphate",
+      formula: "HPO4",
+      charge: "2-"
+    },
+    {
+      name: "Dihydrogen phosphate",
+      formula: "H2PO4",
+      charge: "-"
+    }
+  ].map(({ name, formula, charge }) => () => ({
+    type: "text",
+    question: `What is the formula for the ${name.toLowerCase()} ion?`,
+    correctAnswer: `(${formula})${charge}`,
+    placeholder: "Enter formula and charge",
+    hint:
+      "Put the formula in parentheses, then write the charge outside. " +
+      "Use ordinary numbers and omit 1 for a single charge.",
+    explanation:
+      `${name} has the formula $\\mathrm{${formula}}^{${charge}}$. ` +
+      `In this quiz's typing format, enter (${formula})${charge}.`
+  }))
+],
+"Nuclear Physics": [
+  // Nuclear structure
+  () => makeQuestion(
+    "Which force holds protons and neutrons together in an atomic nucleus?",
+    "The strong nuclear force",
+    [
+      "The gravitational force",
+      "The electromagnetic force",
+      "The weak nuclear force"
+    ],
+    "The strong nuclear force holds protons and neutrons together in the nucleus."
+  ),
+
+  () => makeQuestion(
+    "In nuclear notation ${}^{A}_{Z}X$, what do $A$ and $Z$ represent?",
+    "$A$: protons plus neutrons; $Z$: protons",
+    [
+      "$A$: protons; $Z$: neutrons",
+      "$A$: neutrons; $Z$: protons plus neutrons",
+      "$A$: electrons; $Z$: neutrons"
+    ],
+    "$A$ is the mass number, and $Z$ is the atomic number. The neutron number is $A-Z$."
+  ),
+
+  // Alpha decay
+  () => makeQuestion(
+    "What is an alpha particle?",
+    "A helium-4 nucleus containing two protons and two neutrons",
+    [
+      "An electron emitted from a nucleus",
+      "A positron emitted from a nucleus",
+      "A photon emitted by an excited nucleus"
+    ],
+    "An alpha particle is written as ${}^{4}_{2}\\mathrm{He}$ and contains two protons and two neutrons."
+  ),
+
+  () => makeQuestion(
+    "Which equation correctly represents alpha decay?",
+    "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
+    [
+      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
+      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$",
+      "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$"
+    ],
+    "Alpha decay removes two protons and two neutrons, so $A$ decreases by $4$ and $Z$ decreases by $2$."
+  ),
+
+  () => makeQuestion(
+    "A nucleus with $A=238$ and $Z=92$ undergoes alpha decay. What are the daughter's values?",
+    "$A=234,\\ Z=90$",
+    [
+      "$A=238,\\ Z=93$",
+      "$A=234,\\ Z=94$",
+      "$A=236,\\ Z=90$"
+    ],
+    "Alpha decay gives $A'=238-4=234$ and $Z'=92-2=90$."
+  ),
+
+  // Beta-minus decay
+  () => makeQuestion(
+    "What happens during beta-minus decay?",
+    "A neutron becomes a proton, emitting an electron and an electron antineutrino.",
+    [
+      "A proton becomes a neutron, emitting a positron and an electron neutrino.",
+      "The nucleus ejects two protons and two neutrons.",
+      "An excited nucleus emits only a gamma-ray photon."
+    ],
+    "Beta-minus decay converts a neutron into a proton and emits $e^-$ and $\\bar{\\nu}_e$."
+  ),
+
+  () => makeQuestion(
+    "Which equation correctly represents beta-minus decay?",
+    "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
+    [
+      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$",
+      "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
+      "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$"
+    ],
+    "Beta-minus decay leaves $A$ unchanged and increases $Z$ by $1$."
+  ),
+
+  () => makeQuestion(
+    "A nucleus with $A=14$ and $Z=6$ undergoes beta-minus decay. What are the daughter's values?",
+    "$A=14,\\ Z=7$",
+    [
+      "$A=14,\\ Z=5$",
+      "$A=10,\\ Z=4$",
+      "$A=13,\\ Z=7$"
+    ],
+    "One neutron becomes a proton, so $A$ remains $14$ and $Z$ increases to $7$."
+  ),
+
+  // Beta-plus decay
+  () => makeQuestion(
+    "What happens during beta-plus decay?",
+    "A proton becomes a neutron, emitting a positron and an electron neutrino.",
+    [
+      "A neutron becomes a proton, emitting an electron and an electron antineutrino.",
+      "The nucleus ejects a helium-4 nucleus.",
+      "An excited nucleus emits only a gamma-ray photon."
+    ],
+    "Beta-plus decay converts a proton into a neutron and emits $e^+$ and $\\nu_e$."
+  ),
+
+  () => makeQuestion(
+    "Which equation correctly represents beta-plus decay?",
+    "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$",
+    [
+      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
+      "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
+      "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$"
+    ],
+    "Beta-plus decay leaves $A$ unchanged and decreases $Z$ by $1$."
+  ),
+
+  () => makeQuestion(
+    "A nucleus with $A=22$ and $Z=11$ undergoes beta-plus decay. What are the daughter's values?",
+    "$A=22,\\ Z=10$",
+    [
+      "$A=22,\\ Z=12$",
+      "$A=18,\\ Z=9$",
+      "$A=21,\\ Z=10$"
+    ],
+    "One proton becomes a neutron, so $A$ remains $22$ and $Z$ decreases to $10$."
+  ),
+
+  // Gamma decay
+  () => makeQuestion(
+    "Which equation correctly represents gamma decay?",
+    "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$",
+    [
+      "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
+      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
+      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$"
+    ],
+    "An excited nucleus releases a gamma-ray photon without changing $A$ or $Z$."
+  ),
+
+  () => makeQuestion(
+    "What does the asterisk in ${}^{A}_{Z}X^{*}$ indicate?",
+    "The nucleus is in an excited energy state.",
+    [
+      "The nucleus contains no neutrons.",
+      "The nucleus has a negative atomic number.",
+      "The nucleus is an alpha particle."
+    ],
+    "The asterisk identifies an excited nucleus. Gamma emission allows it to transition to a lower-energy state."
+  ),
+
+  () => makeQuestion(
+    "Which listed decay leaves both the mass number and atomic number unchanged?",
+    "Gamma decay",
+    [
+      "Alpha decay",
+      "Beta-minus decay",
+      "Beta-plus decay"
+    ],
+    "Gamma decay releases energy without changing the number of protons or neutrons."
+  ),
+
+  // Comparing decay types
+  () => makeQuestion(
+    "Why do beta-minus and beta-plus decay leave the mass number unchanged?",
+    "One nucleon changes type, but the total number of nucleons stays the same.",
+    [
+      "Both processes remove two protons and two neutrons.",
+      "The emitted particle replaces a lost nucleon.",
+      "Neither process changes a proton or neutron."
+    ],
+    "Beta-minus converts a neutron into a proton; beta-plus converts a proton into a neutron. The total nucleon count remains unchanged."
+  ),
+
+  () => makeQuestion(
+    "Which pairing of decay type and emitted particles is correct?",
+    "Beta-minus: electron and electron antineutrino",
+    [
+      "Beta-minus: positron and electron neutrino",
+      "Beta-plus: electron and electron antineutrino",
+      "Alpha: electron and positron"
+    ],
+    "Beta-minus emits $e^-$ and $\\bar{\\nu}_e$, while beta-plus emits $e^+$ and $\\nu_e$."
+  ),
+
+  // Baryon fundamentals
+  () => makeQuestion(
+    "What are baryons typically made of?",
+    "Three quarks",
+    [
+      "Three electrons",
+      "Two photons",
+      "An electron and a positron"
+    ],
+    "The baryons in this topic each have three valence quarks."
+  ),
+
+  // Typed-answer baryon questions
+  ...[
+    {
+      name: "Proton",
+      symbol: "$p^{+}$",
+      composition: "uud"
+    },
+    {
+      name: "Neutron",
+      symbol: "$n^{0}$",
+      composition: "udd"
+    },
+    {
+      name: "Delta minus",
+      symbol: "$\\Delta^{-}$",
+      composition: "ddd"
+    },
+    {
+      name: "Delta double-plus",
+      symbol: "$\\Delta^{++}$",
+      composition: "uuu"
+    },
+    {
+      name: "Omega minus",
+      symbol: "$\\Omega^{-}$",
+      composition: "sss"
+    },
+    {
+      name: "Lambda",
+      symbol: "$\\Lambda^{0}$",
+      composition: "uds"
+    },
+    {
+      name: "Sigma plus",
+      symbol: "$\\Sigma^{+}$",
+      composition: "uus"
+    },
+    {
+      name: "Sigma zero",
+      symbol: "$\\Sigma^{0}$",
+      composition: "uds"
+    },
+    {
+      name: "Sigma minus",
+      symbol: "$\\Sigma^{-}$",
+      composition: "dds"
+    }
+  ].map(({ name, symbol, composition }) => () => ({
+    type: "text",
+    question:
+      `${name} (${symbol}): Enter its three-letter quark composition.`,
+    correctAnswer: composition,
+    placeholder: "Enter quark composition",
+    hint: "Use u, d, and s. Order does not matter.",
+    explanation:
+      `${name} (${symbol}) has quark composition $${composition}$.`
+  }))
+],
+"Galaxies": [
+    () => makeQuestion(
+      "Which letter represents elliptical galaxies in galaxy classification?",
+      "E",
+      ["S", "SB", "I"],
+      "Elliptical galaxies are designated E."
+    ),
+
+    () => makeQuestion(
+      "What does the classification E0 indicate about an elliptical galaxy?",
+      "It appears nearly spherical.",
+      [
+        "It has tightly wound spiral arms.",
+        "It has a prominent central bar.",
+        "It has no stars."
+      ],
+      "E0 galaxies appear nearly spherical, while higher E numbers indicate a more flattened appearance."
+    ),
+
+    () => makeQuestion(
+      "Which elliptical galaxy classification indicates the most flattened appearance?",
+      "E7",
+      ["E0", "E2", "E5"],
+      "The elliptical galaxy sequence runs from E0, nearly spherical, to E7, flattened."
+    ),
+
+    () => makeQuestion(
+      "How does the appearance of elliptical galaxies change from E0 to E7?",
+      "They appear increasingly flattened.",
+      [
+        "Their spiral arms become more tightly wound.",
+        "Their central bars become longer.",
+        "They appear increasingly spherical."
+      ],
+      "Increasing E numbers indicate an increasingly flattened appearance."
+    ),
+
+    () => makeQuestion(
+      "Which stellar population is characteristic of elliptical galaxies?",
+      "Mostly old stars",
+      [
+        "Only newly formed stars",
+        "Only stars orbiting in spiral arms",
+        "No stars, only gas"
+      ],
+      "Elliptical galaxies are characterized by populations of mostly old stars."
+    ),
+
+    () => makeQuestion(
+      "Which galaxy type is the most common?",
+      "Elliptical galaxies",
+      [
+        "Spiral galaxies",
+        "Barred spiral galaxies",
+        "Irregular galaxies"
+      ],
+      "Elliptical galaxies are the most common galaxy type."
+    ),
+
+    () => makeQuestion(
+      "How do stars typically orbit within an elliptical galaxy?",
+      "In many different directions",
+      [
+        "All in the same direction within a thin disk",
+        "Only along spiral arms",
+        "Only in circular orbits around a central bar"
+      ],
+      "Stars in elliptical galaxies have orbits oriented in many different directions."
+    ),
+
+    () => makeQuestion(
+      "What is a defining structural feature of a spiral galaxy?",
+      "Spiral arms surrounding a central bulge",
+      [
+        "A nearly spherical shape with no disk",
+        "A central bar with no surrounding stars",
+        "An irregular distribution with no central structure"
+      ],
+      "Spiral galaxies have spiral arms arranged around a central bulge."
+    ),
+
+    () => makeQuestion(
+      "What does S represent in galaxy classification?",
+      "Spiral galaxy",
+      [
+        "Spherical galaxy",
+        "Stellar stream",
+        "Supernova bubble"
+      ],
+      "S is the designation for spiral galaxies."
+    ),
+
+    () => makeQuestion(
+      "What distinguishes a barred spiral galaxy from an ordinary spiral galaxy?",
+      "It has a bar-shaped structure through its center.",
+      [
+        "It contains no central bulge.",
+        "It contains only old stars.",
+        "It has no spiral arms."
+      ],
+      "Barred spiral galaxies have a central bar-shaped structure and are designated SB."
+    ),
+
+    () => makeQuestion(
+      "Which designation identifies a barred spiral galaxy?",
+      "SB",
+      ["E", "S0", "S"],
+      "SB identifies barred spiral galaxies."
+    ),
+
+    () => makeQuestion(
+      "As spiral galaxy classifications progress from a to c, how do the spiral arms change?",
+      "They become more loosely wound.",
+      [
+        "They become more tightly wound.",
+        "They disappear entirely.",
+        "They become a spherical halo."
+      ],
+      "From a to c, the spiral arms become more loosely wound."
+    ),
+
+    () => makeQuestion(
+      "As spiral galaxy classifications progress from a to c, how does the central bulge change?",
+      "It becomes smaller.",
+      [
+        "It becomes larger.",
+        "It becomes a stellar stream.",
+        "It becomes the entire galaxy."
+      ],
+      "From a to c, the central bulge becomes smaller."
+    ),
+
+    () => makeQuestion(
+      "Compared with an Sa galaxy, which features would an Sc galaxy have?",
+      "More loosely wound arms and a smaller central bulge",
+      [
+        "More tightly wound arms and a larger central bulge",
+        "More loosely wound arms and a larger central bulge",
+        "More tightly wound arms and a smaller central bulge"
+      ],
+      "The progression from a to c corresponds to more loosely wound arms and a smaller central bulge."
+    ),
+
+    () => makeQuestion(
+      "How is the Milky Way classified?",
+      "An SBbc barred spiral galaxy",
+      [
+        "An E0 elliptical galaxy",
+        "An S0 galaxy",
+        "An irregular galaxy"
+      ],
+      "The Milky Way is classified as a barred spiral galaxy of type SBbc."
+    ),
+
+    () => makeQuestion(
+      "Where are the Milky Way's oldest stars found?",
+      "In the halo",
+      [
+        "Only in the spiral arms",
+        "Inside the central black hole",
+        "Only in supernova bubbles"
+      ],
+      "The Milky Way's oldest stars are found in the halo."
+    ),
+
+    () => makeQuestion(
+      "Which structures characterize an S0 galaxy?",
+      "A smooth disk and a central bulge",
+      [
+        "Spiral arms with no central bulge",
+        "A central black hole with no stars",
+        "Only an irregular cloud of gas"
+      ],
+      "S0 galaxies have a smooth disk and a central bulge."
+    ),
+
+    () => makeQuestion(
+      "S0 galaxies combine characteristics of which two galaxy types?",
+      "Elliptical and spiral galaxies",
+      [
+        "Irregular and barred spiral galaxies",
+        "Elliptical and irregular galaxies",
+        "Dwarf galaxies and stellar streams"
+      ],
+      "S0 galaxies combine characteristics of elliptical and spiral galaxies."
+    ),
+
+    () => makeQuestion(
+      "Which description best matches an irregular galaxy?",
+      "A galaxy that does not fit the other regular shape categories",
+      [
+        "A galaxy with tightly wound spiral arms",
+        "A galaxy with a smooth disk and bulge",
+        "A galaxy classified between E0 and E7"
+      ],
+      "Irregular galaxies do not fit the other regular galaxy shape categories."
+    ),
+
+    () => makeQuestion(
+      "Approximately what percentage of all galaxies are irregular?",
+      "25%",
+      ["5%", "50%", "75%"],
+      "Irregular galaxies account for approximately 25% of all galaxies."
+    ),
+
+    () => makeQuestion(
+      "What is a galactic year?",
+      "The time the Sun takes to complete one orbit around the Milky Way's center",
+      [
+        "The time Earth takes to orbit the Sun",
+        "The time light takes to cross the Milky Way",
+        "The time a supernova takes to form a bubble"
+      ],
+      "A galactic year is one complete orbit of the Sun around the Milky Way's center, where Sagittarius A* is located."
+    ),
+
+    () => makeQuestion(
+      "Approximately how long is a galactic year?",
+      "225 million years",
+      [
+        "225 thousand years",
+        "100 million years",
+        "225 billion years"
+      ],
+      "The Sun's orbital period around the Galactic center is approximately 225 million years."
+    ),
+
+    () => makeQuestion(
+      "Approximately how wide is the Milky Way?",
+      "100,000 light-years",
+      [
+        "100 light-years",
+        "1,000 light-years",
+        "225 million light-years"
+      ],
+      "The Milky Way is approximately 100,000 light-years across."
+    ),
+
+    () => makeQuestion(
+      "How do supernovae create clear bubbles in interstellar gas?",
+      "They sweep away surrounding gas, creating a clearer region.",
+      [
+        "They gather all surrounding stars into a central bulge.",
+        "They turn spiral galaxies into elliptical galaxies.",
+        "They stop the Sun from orbiting the Galactic center."
+      ],
+      "Supernovae sweep away surrounding gas to form clearer bubble-like regions, allowing a relatively clear view."
+    ),
+
+    () => makeQuestion(
+      "Which galaxy is the Milky Way currently merging with, and what does this interaction produce?",
+      "The Sagittarius Dwarf Spheroidal Galaxy, producing stellar streams",
+      [
+        "An E7 galaxy, producing a central bar",
+        "An S0 galaxy, producing supernova bubbles",
+        "An Sc galaxy, producing the Galactic halo in a single event"
+      ],
+      "The Milky Way is merging with the Sagittarius Dwarf Spheroidal Galaxy. Stars pulled from the dwarf galaxy form stellar streams."
+    ),
+
+    () => makeQuestion(
+      "What powers an active galactic nucleus?",
+      "Matter falling toward and accreting onto a central black hole",
+      [
+        "Stars orbiting in different directions",
+        "The winding of a galaxy's spiral arms",
+        "The Sun completing a galactic year"
+      ],
+      "An active galactic nucleus is powered by matter accreting onto the galaxy's central black hole."
+    )
 ],
 "Chapter 1: End of the Age of Silicon": [
   () => makeQuestion(
@@ -1867,529 +2319,5 @@ const topicDefinitions = {
     ],
     "Led by researchers like Ryan Babbush, Sycamore simulated 12 hydrogen atoms with 12 qubits, doubling prior simulation limits."
   )
-],
-"Nuclear Physics": [
-  // Nuclear structure
-  () => makeQuestion(
-    "Which force holds protons and neutrons together in an atomic nucleus?",
-    "The strong nuclear force",
-    [
-      "The gravitational force",
-      "The electromagnetic force",
-      "The weak nuclear force"
-    ],
-    "The strong nuclear force holds protons and neutrons together in the nucleus."
-  ),
-
-  () => makeQuestion(
-    "In nuclear notation ${}^{A}_{Z}X$, what do $A$ and $Z$ represent?",
-    "$A$: protons plus neutrons; $Z$: protons",
-    [
-      "$A$: protons; $Z$: neutrons",
-      "$A$: neutrons; $Z$: protons plus neutrons",
-      "$A$: electrons; $Z$: neutrons"
-    ],
-    "$A$ is the mass number, and $Z$ is the atomic number. The neutron number is $A-Z$."
-  ),
-
-  // Alpha decay
-  () => makeQuestion(
-    "What is an alpha particle?",
-    "A helium-4 nucleus containing two protons and two neutrons",
-    [
-      "An electron emitted from a nucleus",
-      "A positron emitted from a nucleus",
-      "A photon emitted by an excited nucleus"
-    ],
-    "An alpha particle is written as ${}^{4}_{2}\\mathrm{He}$ and contains two protons and two neutrons."
-  ),
-
-  () => makeQuestion(
-    "Which equation correctly represents alpha decay?",
-    "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
-    [
-      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
-      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$",
-      "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$"
-    ],
-    "Alpha decay removes two protons and two neutrons, so $A$ decreases by $4$ and $Z$ decreases by $2$."
-  ),
-
-  () => makeQuestion(
-    "A nucleus with $A=238$ and $Z=92$ undergoes alpha decay. What are the daughter's values?",
-    "$A=234,\\ Z=90$",
-    [
-      "$A=238,\\ Z=93$",
-      "$A=234,\\ Z=94$",
-      "$A=236,\\ Z=90$"
-    ],
-    "Alpha decay gives $A'=238-4=234$ and $Z'=92-2=90$."
-  ),
-
-  // Beta-minus decay
-  () => makeQuestion(
-    "What happens during beta-minus decay?",
-    "A neutron becomes a proton, emitting an electron and an electron antineutrino.",
-    [
-      "A proton becomes a neutron, emitting a positron and an electron neutrino.",
-      "The nucleus ejects two protons and two neutrons.",
-      "An excited nucleus emits only a gamma-ray photon."
-    ],
-    "Beta-minus decay converts a neutron into a proton and emits $e^-$ and $\\bar{\\nu}_e$."
-  ),
-
-  () => makeQuestion(
-    "Which equation correctly represents beta-minus decay?",
-    "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
-    [
-      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$",
-      "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
-      "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$"
-    ],
-    "Beta-minus decay leaves $A$ unchanged and increases $Z$ by $1$."
-  ),
-
-  () => makeQuestion(
-    "A nucleus with $A=14$ and $Z=6$ undergoes beta-minus decay. What are the daughter's values?",
-    "$A=14,\\ Z=7$",
-    [
-      "$A=14,\\ Z=5$",
-      "$A=10,\\ Z=4$",
-      "$A=13,\\ Z=7$"
-    ],
-    "One neutron becomes a proton, so $A$ remains $14$ and $Z$ increases to $7$."
-  ),
-
-  // Beta-plus decay
-  () => makeQuestion(
-    "What happens during beta-plus decay?",
-    "A proton becomes a neutron, emitting a positron and an electron neutrino.",
-    [
-      "A neutron becomes a proton, emitting an electron and an electron antineutrino.",
-      "The nucleus ejects a helium-4 nucleus.",
-      "An excited nucleus emits only a gamma-ray photon."
-    ],
-    "Beta-plus decay converts a proton into a neutron and emits $e^+$ and $\\nu_e$."
-  ),
-
-  () => makeQuestion(
-    "Which equation correctly represents beta-plus decay?",
-    "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$",
-    [
-      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
-      "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
-      "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$"
-    ],
-    "Beta-plus decay leaves $A$ unchanged and decreases $Z$ by $1$."
-  ),
-
-  () => makeQuestion(
-    "A nucleus with $A=22$ and $Z=11$ undergoes beta-plus decay. What are the daughter's values?",
-    "$A=22,\\ Z=10$",
-    [
-      "$A=22,\\ Z=12$",
-      "$A=18,\\ Z=9$",
-      "$A=21,\\ Z=10$"
-    ],
-    "One proton becomes a neutron, so $A$ remains $22$ and $Z$ decreases to $10$."
-  ),
-
-  // Gamma decay
-  () => makeQuestion(
-    "Which equation correctly represents gamma decay?",
-    "${}^{A}_{Z}X^{*} \\rightarrow {}^{A}_{Z}X + {}^{0}_{0}\\gamma$",
-    [
-      "${}^{A}_{Z}X \\rightarrow {}^{A-4}_{Z-2}Y + {}^{4}_{2}\\mathrm{He}$",
-      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z+1}Y + {}^{0}_{-1}e + \\bar{\\nu}_e$",
-      "${}^{A}_{Z}X \\rightarrow {}^{A}_{Z-1}Y + {}^{0}_{+1}e + \\nu_e$"
-    ],
-    "An excited nucleus releases a gamma-ray photon without changing $A$ or $Z$."
-  ),
-
-  () => makeQuestion(
-    "What does the asterisk in ${}^{A}_{Z}X^{*}$ indicate?",
-    "The nucleus is in an excited energy state.",
-    [
-      "The nucleus contains no neutrons.",
-      "The nucleus has a negative atomic number.",
-      "The nucleus is an alpha particle."
-    ],
-    "The asterisk identifies an excited nucleus. Gamma emission allows it to transition to a lower-energy state."
-  ),
-
-  () => makeQuestion(
-    "Which listed decay leaves both the mass number and atomic number unchanged?",
-    "Gamma decay",
-    [
-      "Alpha decay",
-      "Beta-minus decay",
-      "Beta-plus decay"
-    ],
-    "Gamma decay releases energy without changing the number of protons or neutrons."
-  ),
-
-  // Comparing decay types
-  () => makeQuestion(
-    "Why do beta-minus and beta-plus decay leave the mass number unchanged?",
-    "One nucleon changes type, but the total number of nucleons stays the same.",
-    [
-      "Both processes remove two protons and two neutrons.",
-      "The emitted particle replaces a lost nucleon.",
-      "Neither process changes a proton or neutron."
-    ],
-    "Beta-minus converts a neutron into a proton; beta-plus converts a proton into a neutron. The total nucleon count remains unchanged."
-  ),
-
-  () => makeQuestion(
-    "Which pairing of decay type and emitted particles is correct?",
-    "Beta-minus: electron and electron antineutrino",
-    [
-      "Beta-minus: positron and electron neutrino",
-      "Beta-plus: electron and electron antineutrino",
-      "Alpha: electron and positron"
-    ],
-    "Beta-minus emits $e^-$ and $\\bar{\\nu}_e$, while beta-plus emits $e^+$ and $\\nu_e$."
-  ),
-
-  // Baryon fundamentals
-  () => makeQuestion(
-    "What are baryons typically made of?",
-    "Three quarks",
-    [
-      "Three electrons",
-      "Two photons",
-      "An electron and a positron"
-    ],
-    "The baryons in this topic each have three valence quarks."
-  ),
-
-  // Typed-answer baryon questions
-  ...[
-    {
-      name: "Proton",
-      symbol: "$p^{+}$",
-      composition: "uud"
-    },
-    {
-      name: "Neutron",
-      symbol: "$n^{0}$",
-      composition: "udd"
-    },
-    {
-      name: "Delta minus",
-      symbol: "$\\Delta^{-}$",
-      composition: "ddd"
-    },
-    {
-      name: "Delta double-plus",
-      symbol: "$\\Delta^{++}$",
-      composition: "uuu"
-    },
-    {
-      name: "Omega minus",
-      symbol: "$\\Omega^{-}$",
-      composition: "sss"
-    },
-    {
-      name: "Lambda",
-      symbol: "$\\Lambda^{0}$",
-      composition: "uds"
-    },
-    {
-      name: "Sigma plus",
-      symbol: "$\\Sigma^{+}$",
-      composition: "uus"
-    },
-    {
-      name: "Sigma zero",
-      symbol: "$\\Sigma^{0}$",
-      composition: "uds"
-    },
-    {
-      name: "Sigma minus",
-      symbol: "$\\Sigma^{-}$",
-      composition: "dds"
-    }
-  ].map(({ name, symbol, composition }) => () => ({
-    type: "text",
-    question:
-      `${name} (${symbol}): Enter its three-letter quark composition.`,
-    correctAnswer: composition,
-    placeholder: "Enter quark composition",
-    hint: "Use u, d, and s. Order does not matter.",
-    explanation:
-      `${name} (${symbol}) has quark composition $${composition}$.`
-  }))
-],
-"Galaxies": [
-    () => makeQuestion(
-      "Which letter represents elliptical galaxies in galaxy classification?",
-      "E",
-      ["S", "SB", "I"],
-      "Elliptical galaxies are designated E."
-    ),
-
-    () => makeQuestion(
-      "What does the classification E0 indicate about an elliptical galaxy?",
-      "It appears nearly spherical.",
-      [
-        "It has tightly wound spiral arms.",
-        "It has a prominent central bar.",
-        "It has no stars."
-      ],
-      "E0 galaxies appear nearly spherical, while higher E numbers indicate a more flattened appearance."
-    ),
-
-    () => makeQuestion(
-      "Which elliptical galaxy classification indicates the most flattened appearance?",
-      "E7",
-      ["E0", "E2", "E5"],
-      "The elliptical galaxy sequence runs from E0, nearly spherical, to E7, flattened."
-    ),
-
-    () => makeQuestion(
-      "How does the appearance of elliptical galaxies change from E0 to E7?",
-      "They appear increasingly flattened.",
-      [
-        "Their spiral arms become more tightly wound.",
-        "Their central bars become longer.",
-        "They appear increasingly spherical."
-      ],
-      "Increasing E numbers indicate an increasingly flattened appearance."
-    ),
-
-    () => makeQuestion(
-      "Which stellar population is characteristic of elliptical galaxies?",
-      "Mostly old stars",
-      [
-        "Only newly formed stars",
-        "Only stars orbiting in spiral arms",
-        "No stars, only gas"
-      ],
-      "Elliptical galaxies are characterized by populations of mostly old stars."
-    ),
-
-    () => makeQuestion(
-      "Which galaxy type is the most common?",
-      "Elliptical galaxies",
-      [
-        "Spiral galaxies",
-        "Barred spiral galaxies",
-        "Irregular galaxies"
-      ],
-      "Elliptical galaxies are the most common galaxy type."
-    ),
-
-    () => makeQuestion(
-      "How do stars typically orbit within an elliptical galaxy?",
-      "In many different directions",
-      [
-        "All in the same direction within a thin disk",
-        "Only along spiral arms",
-        "Only in circular orbits around a central bar"
-      ],
-      "Stars in elliptical galaxies have orbits oriented in many different directions."
-    ),
-
-    () => makeQuestion(
-      "What is a defining structural feature of a spiral galaxy?",
-      "Spiral arms surrounding a central bulge",
-      [
-        "A nearly spherical shape with no disk",
-        "A central bar with no surrounding stars",
-        "An irregular distribution with no central structure"
-      ],
-      "Spiral galaxies have spiral arms arranged around a central bulge."
-    ),
-
-    () => makeQuestion(
-      "What does S represent in galaxy classification?",
-      "Spiral galaxy",
-      [
-        "Spherical galaxy",
-        "Stellar stream",
-        "Supernova bubble"
-      ],
-      "S is the designation for spiral galaxies."
-    ),
-
-    () => makeQuestion(
-      "What distinguishes a barred spiral galaxy from an ordinary spiral galaxy?",
-      "It has a bar-shaped structure through its center.",
-      [
-        "It contains no central bulge.",
-        "It contains only old stars.",
-        "It has no spiral arms."
-      ],
-      "Barred spiral galaxies have a central bar-shaped structure and are designated SB."
-    ),
-
-    () => makeQuestion(
-      "Which designation identifies a barred spiral galaxy?",
-      "SB",
-      ["E", "S0", "S"],
-      "SB identifies barred spiral galaxies."
-    ),
-
-    () => makeQuestion(
-      "As spiral galaxy classifications progress from a to c, how do the spiral arms change?",
-      "They become more loosely wound.",
-      [
-        "They become more tightly wound.",
-        "They disappear entirely.",
-        "They become a spherical halo."
-      ],
-      "From a to c, the spiral arms become more loosely wound."
-    ),
-
-    () => makeQuestion(
-      "As spiral galaxy classifications progress from a to c, how does the central bulge change?",
-      "It becomes smaller.",
-      [
-        "It becomes larger.",
-        "It becomes a stellar stream.",
-        "It becomes the entire galaxy."
-      ],
-      "From a to c, the central bulge becomes smaller."
-    ),
-
-    () => makeQuestion(
-      "Compared with an Sa galaxy, which features would an Sc galaxy have?",
-      "More loosely wound arms and a smaller central bulge",
-      [
-        "More tightly wound arms and a larger central bulge",
-        "More loosely wound arms and a larger central bulge",
-        "More tightly wound arms and a smaller central bulge"
-      ],
-      "The progression from a to c corresponds to more loosely wound arms and a smaller central bulge."
-    ),
-
-    () => makeQuestion(
-      "How is the Milky Way classified?",
-      "An SBbc barred spiral galaxy",
-      [
-        "An E0 elliptical galaxy",
-        "An S0 galaxy",
-        "An irregular galaxy"
-      ],
-      "The Milky Way is classified as a barred spiral galaxy of type SBbc."
-    ),
-
-    () => makeQuestion(
-      "Where are the Milky Way's oldest stars found?",
-      "In the halo",
-      [
-        "Only in the spiral arms",
-        "Inside the central black hole",
-        "Only in supernova bubbles"
-      ],
-      "The Milky Way's oldest stars are found in the halo."
-    ),
-
-    () => makeQuestion(
-      "Which structures characterize an S0 galaxy?",
-      "A smooth disk and a central bulge",
-      [
-        "Spiral arms with no central bulge",
-        "A central black hole with no stars",
-        "Only an irregular cloud of gas"
-      ],
-      "S0 galaxies have a smooth disk and a central bulge."
-    ),
-
-    () => makeQuestion(
-      "S0 galaxies combine characteristics of which two galaxy types?",
-      "Elliptical and spiral galaxies",
-      [
-        "Irregular and barred spiral galaxies",
-        "Elliptical and irregular galaxies",
-        "Dwarf galaxies and stellar streams"
-      ],
-      "S0 galaxies combine characteristics of elliptical and spiral galaxies."
-    ),
-
-    () => makeQuestion(
-      "Which description best matches an irregular galaxy?",
-      "A galaxy that does not fit the other regular shape categories",
-      [
-        "A galaxy with tightly wound spiral arms",
-        "A galaxy with a smooth disk and bulge",
-        "A galaxy classified between E0 and E7"
-      ],
-      "Irregular galaxies do not fit the other regular galaxy shape categories."
-    ),
-
-    () => makeQuestion(
-      "Approximately what percentage of all galaxies are irregular?",
-      "25%",
-      ["5%", "50%", "75%"],
-      "Irregular galaxies account for approximately 25% of all galaxies."
-    ),
-
-    () => makeQuestion(
-      "What is a galactic year?",
-      "The time the Sun takes to complete one orbit around the Milky Way's center",
-      [
-        "The time Earth takes to orbit the Sun",
-        "The time light takes to cross the Milky Way",
-        "The time a supernova takes to form a bubble"
-      ],
-      "A galactic year is one complete orbit of the Sun around the Milky Way's center, where Sagittarius A* is located."
-    ),
-
-    () => makeQuestion(
-      "Approximately how long is a galactic year?",
-      "225 million years",
-      [
-        "225 thousand years",
-        "100 million years",
-        "225 billion years"
-      ],
-      "The Sun's orbital period around the Galactic center is approximately 225 million years."
-    ),
-
-    () => makeQuestion(
-      "Approximately how wide is the Milky Way?",
-      "100,000 light-years",
-      [
-        "100 light-years",
-        "1,000 light-years",
-        "225 million light-years"
-      ],
-      "The Milky Way is approximately 100,000 light-years across."
-    ),
-
-    () => makeQuestion(
-      "How do supernovae create clear bubbles in interstellar gas?",
-      "They sweep away surrounding gas, creating a clearer region.",
-      [
-        "They gather all surrounding stars into a central bulge.",
-        "They turn spiral galaxies into elliptical galaxies.",
-        "They stop the Sun from orbiting the Galactic center."
-      ],
-      "Supernovae sweep away surrounding gas to form clearer bubble-like regions, allowing a relatively clear view."
-    ),
-
-    () => makeQuestion(
-      "Which galaxy is the Milky Way currently merging with, and what does this interaction produce?",
-      "The Sagittarius Dwarf Spheroidal Galaxy, producing stellar streams",
-      [
-        "An E7 galaxy, producing a central bar",
-        "An S0 galaxy, producing supernova bubbles",
-        "An Sc galaxy, producing the Galactic halo in a single event"
-      ],
-      "The Milky Way is merging with the Sagittarius Dwarf Spheroidal Galaxy. Stars pulled from the dwarf galaxy form stellar streams."
-    ),
-
-    () => makeQuestion(
-      "What powers an active galactic nucleus?",
-      "Matter falling toward and accreting onto a central black hole",
-      [
-        "Stars orbiting in different directions",
-        "The winding of a galaxy's spiral arms",
-        "The Sun completing a galactic year"
-      ],
-      "An active galactic nucleus is powered by matter accreting onto the galaxy's central black hole."
-    )
 ]
 };
