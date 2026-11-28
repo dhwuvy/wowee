@@ -50,6 +50,95 @@ const topicDefinitions = {
       "Biology",
       [
         {
+          heading: "Cell Communication",
+          content: `
+            <ul>
+              <li><strong>{{1}} (touching cells):</strong> Animal cells use {{2}}, plant cells use plasmodesmata, and an antigen-presenting cell (APC) signals to a T cell.</li>
+              <li><strong>{{3}} (same cell):</strong> A cell releases a signal that binds receptors on itself.</li>
+              <li><strong>{{4}} (short distance):</strong> A {{5}}, a local regulator, diffuses to neighboring cells.</li>
+              <li><strong>{{6}} (long distance):</strong> {{7}} travel in the blood in animals or in vascular tissue in plants. Long-distance signals are the slowest to reach their targets.</li>
+              <li><strong>{{8}} (bacteria):</strong> Bacteria use it to measure population density. Cells release an {{9}}, and once density is high enough, genes switch on together. Examples are biofilms and bioluminescence.</li>
+              <li><strong>Stage 1, {{10}}:</strong> The target cell detects a signal molecule, called the {{11}}, from outside the cell.</li>
+              <li><strong>Stage 2, {{12}}:</strong> The signal is relayed through a chain of proteins.</li>
+              <li><strong>Stage 3, {{13}}:</strong> The cell changes its gene expression, enzyme activity, or shape or movement.</li>
+              <li><strong>Ligand and receptor:</strong> The ligand binds the receptor's ligand-binding domain in a specific, one-to-one fit.</li>
+              <li><strong>Hydrophilic ligands:</strong> Ligands such as peptides and epinephrine can't cross the membrane, so they bind cell-surface receptors.</li>
+              <li><strong>Hydrophobic ligands:</strong> Ligands such as steroids cross the membrane and bind {{14}} receptors. These often act as transcription factors.</li>
+              <li><strong>GPCR:</strong> Ligand binding makes {{15}} replace GDP on the G protein. The G protein then activates an enzyme.</li>
+              <li><strong>Ligand-gated ion channel:</strong> The ligand opens the channel, and ions flow.</li>
+              <li><strong>Receptor tyrosine kinase:</strong> It phosphorylates proteins.</li>
+              <li><strong>Kinases and phosphatases:</strong> Kinases add phosphates and turn proteins on. {{16}} remove phosphates and turn proteins off.</li>
+              <li><strong>Second messengers:</strong> Molecules such as {{17}} and {{18}} spread the signal fast.</li>
+              <li><strong>Amplification:</strong> One receptor activation leads to many second messengers, so a small signal gives a big response. This is called {{19}}.</li>
+              <li><strong>Resetting and variety:</strong> Steps are short-lived, so the cell can reset. The same ligand can cause different responses in different cells, because their receptors and {{20}} differ.</li>
+              <li><strong>Mutations:</strong> A mutation in a receptor or relay protein can block the signal or leave it permanently on.</li>
+              <li><strong>Agonists and antagonists:</strong> {{21}} mimic the ligand. {{22}} block the receptor.</li>
+              <li><strong>Other changes:</strong> Blocking a kinase, a phosphatase or a second messenger changes the output. Constant growth signaling can cause cancer.</li>
+              <li><strong>Homeostasis:</strong> Signaling pathways help cells adjust to their environment and keep {{23}}.</li>
+            </ul>
+          `,
+          blanks: [
+            { id: 1, correctAnswer: "Juxtacrine", wrongOptions: ["Autocrine", "Paracrine", "Endocrine"] },
+            { id: 2, correctAnswer: "gap junctions", wrongOptions: ["plasmodesmata", "desmosomes", "tight junctions"] },
+            { id: 3, correctAnswer: "Autocrine", wrongOptions: ["Juxtacrine", "Paracrine", "Endocrine"] },
+            { id: 4, correctAnswer: "Paracrine", wrongOptions: ["Autocrine", "Juxtacrine", "Endocrine"] },
+            { id: 5, correctAnswer: "growth factor", wrongOptions: ["neurotransmitter", "steroid hormone", "autoinducer"] },
+            { id: 6, correctAnswer: "Endocrine", wrongOptions: ["Autocrine", "Juxtacrine", "Paracrine"] },
+            { id: 7, correctAnswer: "Hormones", wrongOptions: ["Neurotransmitters", "Autoinducers", "Antigens"] },
+            { id: 8, correctAnswer: "Quorum sensing", wrongOptions: ["Endocrine signaling", "Paracrine signaling", "Juxtacrine signaling"] },
+            { id: 9, correctAnswer: "autoinducer", wrongOptions: ["neurotransmitter", "growth factor", "antigen"] },
+            { id: 10, correctAnswer: "reception", wrongOptions: ["transduction", "response", "amplification"] },
+            { id: 11, correctAnswer: "ligand", wrongOptions: ["receptor", "second messenger", "kinase"] },
+            { id: 12, correctAnswer: "transduction", wrongOptions: ["reception", "response", "amplification"] },
+            { id: 13, correctAnswer: "response", wrongOptions: ["reception", "transduction", "amplification"] },
+            { id: 14, correctAnswer: "intracellular", wrongOptions: ["cell-surface", "extracellular", "membrane-bound"] },
+            { id: 15, correctAnswer: "GTP", wrongOptions: ["ATP", "cAMP", "GMP"] },
+            { id: 16, correctAnswer: "Phosphatases", wrongOptions: ["Kinases", "Receptors", "Ligands"] },
+            { id: 17, correctAnswer: "cAMP", wrongOptions: ["GTP", "ATP", "GDP"] },
+            { id: 18, correctAnswer: "Ca²⁺", wrongOptions: ["Na⁺", "Cl⁻", "Mg²⁺"] },
+            { id: 19, correctAnswer: "amplification", wrongOptions: ["inhibition", "reception", "degradation"] },
+            { id: 20, correctAnswer: "relay proteins", wrongOptions: ["ribosomes", "lipids", "cell walls"] },
+            { id: 21, correctAnswer: "Agonists", wrongOptions: ["Antagonists", "Kinases", "Phosphatases"] },
+            { id: 22, correctAnswer: "Antagonists", wrongOptions: ["Agonists", "Ligands", "Second messengers"] },
+            { id: 23, correctAnswer: "homeostasis", wrongOptions: ["mutation", "evolution", "replication"] }
+          ]
+        },
+        {
+          heading: "Feedback Loops",
+          image: "feedback_loops.png",
+          caption: "Negative and positive feedback loops",
+          content: `
+            <ul>
+              <li><strong>{{1}}:</strong> Keeping the internal environment stable while the outside changes. Each controlled variable has a {{2}} and a normal range around it.</li>
+              <li><strong>{{3}} feedback:</strong> The response opposes the stimulus and returns the system to its set point. It maintains homeostasis, ends when the set point is reached, and is far more common. Examples are blood glucose, temperature, blood pressure and feedback inhibition.</li>
+              <li><strong>{{4}} feedback:</strong> The response amplifies the stimulus and moves the system further away from its set point. It drives a process to completion, ends when an outside event stops it, and is rare. Examples are labor, lactation, clotting and fruit ripening.</li>
+              <li><strong>Loop parts:</strong> Stimulus, then {{5}}, then {{6}}, then {{7}}, then response.</li>
+              <li><strong>Thermostat example:</strong> The room cools, the thermometer senses it, the circuit compares it with the dial, the furnace switches on, and the room warms.</li>
+              <li><strong>Blood glucose rises:</strong> {{8}} release {{9}}, which stimulates glucose uptake.</li>
+              <li><strong>Blood glucose falls:</strong> {{10}} release {{11}}, which stimulates glycogen breakdown.</li>
+              <li><strong>Other negative feedback:</strong> Temperature, pH and blood pressure are also regulated by negative feedback.</li>
+              <li><strong>Childbirth:</strong> The baby's head presses on the cervix, which triggers release of {{12}}. This strengthens contractions, so there is more pressure and more release, until the baby is born.</li>
+              <li><strong>Fruit ripening:</strong> Ripening fruit releases {{13}}, which promotes more ripening and more of its own release.</li>
+              <li><strong>Blood clotting:</strong> Platelets at an injury release chemicals that attract more platelets, which builds the clot quickly.</li>
+            </ul>
+          `,
+          blanks: [
+            { id: 1, correctAnswer: "Homeostasis", wrongOptions: ["Amplification", "Transduction", "Metabolism"] },
+            { id: 2, correctAnswer: "set point", wrongOptions: ["stimulus", "effector", "threshold"] },
+            { id: 3, correctAnswer: "Negative", wrongOptions: ["Positive", "Neutral", "Direct"] },
+            { id: 4, correctAnswer: "Positive", wrongOptions: ["Negative", "Neutral", "Direct"] },
+            { id: 5, correctAnswer: "sensor", wrongOptions: ["effector", "control center", "ligand"] },
+            { id: 6, correctAnswer: "control center", wrongOptions: ["sensor", "effector", "receptor"] },
+            { id: 7, correctAnswer: "effector", wrongOptions: ["sensor", "control center", "stimulus"] },
+            { id: 8, correctAnswer: "Beta cells", wrongOptions: ["Alpha cells", "Liver cells", "Fat cells"] },
+            { id: 9, correctAnswer: "insulin", wrongOptions: ["glucagon", "glycogen", "oxytocin"] },
+            { id: 10, correctAnswer: "Alpha cells", wrongOptions: ["Beta cells", "Liver cells", "Muscle cells"] },
+            { id: 11, correctAnswer: "glucagon", wrongOptions: ["insulin", "glycogen", "ethylene"] },
+            { id: 12, correctAnswer: "oxytocin", wrongOptions: ["insulin", "ethylene", "prolactin"] },
+            { id: 13, correctAnswer: "ethylene", wrongOptions: ["oxytocin", "insulin", "glucagon"] }
+          ]
+        },
+        {
           heading: "Cell Cycle",
           image: "cell_cycle.png",
           caption: "Diagram of the cell cycle, including the phases of mitosis",
@@ -65,6 +154,7 @@ const topicDefinitions = {
               <li><strong>Anaphase:</strong> {{11}} proteins that bind the sister chromatids together break down. The sister chromatids (now called chromosomes) are pulled toward opposite poles. Non-kinetochore spindle fibers {{12}}, elongating the cell.</li>
               <li><strong>Telophase:</strong> Chromosomes arrive at opposite poles and begin to {{13}}. Nuclear envelope material surrounds each set of chromosomes, and the mitotic spindle {{14}}.</li>
               <li><strong>Cytokinesis:</strong> In animal cells, a {{15}} separates the daughter cells. In plant cells, a {{16}} separates them.</li>
+              <li><strong>Checkpoints:</strong> The cell cycle has three main checkpoints. They occur at the end of {{17}}, the end of {{18}}, and the end of {{19}}.</li>
             </ul>
           `,
           blanks: [
@@ -83,7 +173,10 @@ const topicDefinitions = {
             { id: 13, correctAnswer: "decondense", wrongOptions: ["condense", "replicate", "separate"] },
             { id: 14, correctAnswer: "breaks down", wrongOptions: ["lengthens", "duplicates", "attaches"] },
             { id: 15, correctAnswer: "cleavage furrow", wrongOptions: ["cell plate", "metaphase plate", "spindle"] },
-            { id: 16, correctAnswer: "cell plate", wrongOptions: ["cleavage furrow", "metaphase plate", "spindle"] }
+            { id: 16, correctAnswer: "cell plate", wrongOptions: ["cleavage furrow", "metaphase plate", "spindle"] },
+            { id: 17, correctAnswer: "G1", wrongOptions: ["S phase", "prophase", "telophase"] },
+            { id: 18, correctAnswer: "G2", wrongOptions: ["S phase", "prophase", "anaphase"] },
+            { id: 19, correctAnswer: "metaphase", wrongOptions: ["prophase", "telophase", "cytokinesis"] }
           ]
         },
         {
@@ -97,7 +190,7 @@ const topicDefinitions = {
               <li><strong>Label C:</strong> The constricted region where two sister chromatids are joined together is the {{3}}. It is also the site where the kinetochore assembles.</li>
               <li><strong>Label D:</strong> The microtubule-organizing center of animal cells is the {{4}}. It contains a pair of {{11}}, duplicates during {{12}}, and the two copies move to opposite poles to form the {{13}}.</li>
               <li><strong>Label E:</strong> The protein structure that assembles on the centromere of each sister chromatid is the {{5}}. Spindle microtubules attach to it, and it helps pull the chromatids apart during {{14}}.</li>
-            </ul>
+              </ul>
           `,
           blanks: [
             { id: 1, correctAnswer: "spindle fibers", wrongOptions: ["chromatids", "cleavage furrow", "nuclear envelope"] },
