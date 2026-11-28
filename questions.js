@@ -44,9 +44,6 @@ function makeNotesPage(title, sectionsConfig) {
   };
 }
 
-// =========================================================
-// YOUR TOPIC BANK (Single-Page Study Notes with Diagrams)
-// =========================================================
 const topicDefinitions = {
 "Biology Study Guide": [
     makeNotesPage(
@@ -54,6 +51,43 @@ const topicDefinitions = {
       [
         {
           heading: "Cell Cycle",
+          image: "cell_cycle.png",
+          caption: "Diagram of the cell cycle, including the phases of mitosis",
+          content: `
+            <ul>
+              <li><strong>G1 phase:</strong> The first growth phase. The cell grows, makes proteins and {{1}}, and carries out its normal functions.</li>
+              <li><strong>S phase:</strong> The cell's DNA undergoes {{2}}, so each chromosome has two identical copies. The {{3}} is also duplicated.</li>
+              <li><strong>G2 phase:</strong> The second growth phase. The cell makes the proteins it needs for division and checks the copied DNA for errors.</li>
+              <li><strong>G0 phase:</strong> A resting state in which a cell leaves the cell cycle and stops dividing. Mature neurons are an example.</li>
+              <li><strong>Prophase:</strong> Chromosomes {{4}} and become visible. Spindle fibers emerge from the {{5}}.</li>
+              <li><strong>Prometaphase:</strong> The {{6}} breaks down and the {{7}} disappears. Chromosomes continue to condense. {{8}} appear at the centromeres, and mitotic spindle microtubules attach to them. The centrosomes move toward opposite poles.</li>
+              <li><strong>Metaphase:</strong> The mitotic spindle is fully developed, and the centrosomes are at opposite poles of the cell. Chromosomes are lined up at the {{9}}. Each sister chromatid is attached to a spindle fiber originating from {{10}} poles.</li>
+              <li><strong>Anaphase:</strong> {{11}} proteins that bind the sister chromatids together break down. The sister chromatids (now called chromosomes) are pulled toward opposite poles. Non-kinetochore spindle fibers {{12}}, elongating the cell.</li>
+              <li><strong>Telophase:</strong> Chromosomes arrive at opposite poles and begin to {{13}}. Nuclear envelope material surrounds each set of chromosomes, and the mitotic spindle {{14}}.</li>
+              <li><strong>Cytokinesis:</strong> In animal cells, a {{15}} separates the daughter cells. In plant cells, a {{16}} separates them.</li>
+            </ul>
+          `,
+          blanks: [
+            { id: 1, correctAnswer: "organelles", wrongOptions: ["chromosomes", "centromeres", "spindle fibers"] },
+            { id: 2, correctAnswer: "replication", wrongOptions: ["condensation", "separation", "transcription"] },
+            { id: 3, correctAnswer: "centrosome", wrongOptions: ["centromere", "kinetochore", "nucleolus"] },
+            { id: 4, correctAnswer: "condense", wrongOptions: ["decondense", "replicate", "separate"] },
+            { id: 5, correctAnswer: "centrosomes", wrongOptions: ["centromeres", "kinetochores", "nucleoli"] },
+            { id: 6, correctAnswer: "nuclear envelope", wrongOptions: ["plasma membrane", "cell wall", "endoplasmic reticulum"] },
+            { id: 7, correctAnswer: "nucleolus", wrongOptions: ["centrosome", "kinetochore", "ribosome"] },
+            { id: 8, correctAnswer: "kinetochores", wrongOptions: ["centrosomes", "centrioles", "telomeres"] },
+            { id: 9, correctAnswer: "metaphase plate", wrongOptions: ["cleavage furrow", "cell plate", "spindle pole"] },
+            { id: 10, correctAnswer: "opposite", wrongOptions: ["the same", "adjacent", "random"] },
+            { id: 11, correctAnswer: "cohesin", wrongOptions: ["histone", "tubulin", "actin"] },
+            { id: 12, correctAnswer: "lengthen", wrongOptions: ["shorten", "break down", "condense"] },
+            { id: 13, correctAnswer: "decondense", wrongOptions: ["condense", "replicate", "separate"] },
+            { id: 14, correctAnswer: "breaks down", wrongOptions: ["lengthens", "duplicates", "attaches"] },
+            { id: 15, correctAnswer: "cleavage furrow", wrongOptions: ["cell plate", "metaphase plate", "spindle"] },
+            { id: 16, correctAnswer: "cell plate", wrongOptions: ["cleavage furrow", "metaphase plate", "spindle"] }
+          ]
+        },
+        {
+          heading: "Cell Cycle Continued",
           image: "metaphase.png",
           caption: "Image of a cell in metaphase",
           content: `
@@ -81,6 +115,7 @@ const topicDefinitions = {
             { id: 13, correctAnswer: "spindle", wrongOptions: ["cleavage furrow", "nuclear envelope", "metaphase plate"] },
             { id: 14, correctAnswer: "anaphase", wrongOptions: ["prophase", "metaphase", "telophase"] }
           ]
+          
         }
       ]
     )
