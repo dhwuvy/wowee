@@ -134,7 +134,37 @@ const topicDefinitions = {
           { id: 10, correctAnswer: "substrate-level phosphorylation", wrongOptions: ["oxidative phosphorylation", "chemiosmosis", "photophosphorylation"] },
           { id: 11, correctAnswer: "twice", wrongOptions: ["once", "three times", "four times"] }
         ]
-          
+        },
+        {
+          heading: "Oxidative Phosphorylation",
+          image: "oxidative_phosphorylation.png",
+          caption: "Diagram of oxidative phosphorylation",
+          content: `
+          <ul>
+            <li><strong>{{1}}:</strong> The electron transport chain (ETC) and {{2}} together make up this process.</li>
+            <li><strong>Location:</strong> In eukaryotes, the ETC is a series of proteins and organic molecules in the {{3}}. In prokaryotes, it is in the plasma membrane.</li>
+            <li><strong>Delivery of electrons:</strong> NADH and FADH₂ from earlier stages pass their electrons to molecules near the start of the chain. They turn back into {{4}} and FAD, which can be reused.</li>
+            <li><strong>Entry points:</strong> NADH gives its electrons to complex I. FADH₂ feeds its electrons into {{5}}, which doesn't pump protons. So each FADH₂ adds less to the gradient than each NADH.</li>
+            <li><strong>Proton pumping:</strong> Electrons move from higher to lower energy levels, and the energy released is used by complexes I, III and IV to pump H⁺ from the matrix into the {{6}}. This builds a {{7}}.</li>
+            <li><strong>Final step of the chain:</strong> Electrons are transferred to {{8}}, which splits and takes up H⁺ to form {{9}}.</li>
+            <li><strong>Functions of the chain:</strong> It regenerates NAD⁺ and FAD so glycolysis and the citric acid cycle can keep running, and it builds a stored form of energy, like a battery.</li>
+            <li><strong>Making ATP:</strong> H⁺ ions can't cross the phospholipid bilayer. They flow back into the matrix down their gradient through {{10}}, which acts like a turbine and adds a phosphate to ADP.</li>
+            <li><strong>Importance:</strong> This process makes over 80% of the ATP produced from glucose breakdown. It also occurs in the light reactions of photosynthesis.</li>
+            <li><strong>ATP yield:</strong> The maximum is about 30-32 ATP per glucose. Each NADH gives about 2.5 ATP, and each FADH₂ gives about 1.5 ATP.</li>
+          </ul>
+        `,
+        blanks: [
+          { id: 1, correctAnswer: "Oxidative phosphorylation", wrongOptions: ["Substrate-level phosphorylation", "Glycolysis", "Photophosphorylation"] },
+          { id: 2, correctAnswer: "chemiosmosis", wrongOptions: ["fermentation", "glycolysis", "osmosis"] },
+          { id: 3, correctAnswer: "inner mitochondrial membrane", wrongOptions: ["mitochondrial matrix", "outer mitochondrial membrane", "cytosol"] },
+          { id: 4, correctAnswer: "NAD⁺", wrongOptions: ["NADH", "ADP", "NADPH"] },
+          { id: 5, correctAnswer: "complex II", wrongOptions: ["complex I", "complex III", "complex IV"] },
+          { id: 6, correctAnswer: "intermembrane space", wrongOptions: ["matrix", "cytosol", "nucleus"] },
+          { id: 7, correctAnswer: "proton gradient", wrongOptions: ["electron gradient", "ATP gradient", "oxygen gradient"] },
+          { id: 8, correctAnswer: "oxygen (O₂)", wrongOptions: ["carbon dioxide", "NAD⁺", "water"] },
+          { id: 9, correctAnswer: "water", wrongOptions: ["carbon dioxide", "glucose", "ATP"] },
+          { id: 10, correctAnswer: "ATP synthase", wrongOptions: ["complex IV", "cytochrome C", "ubiquinone"] }
+        ]
         }
       ]
     )
