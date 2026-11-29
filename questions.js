@@ -45,7 +45,101 @@ function makeNotesPage(title, sectionsConfig) {
 }
 
 const topicDefinitions = {
-"Biology Study Guide": [
+"Cellular Respiration & Photosynthesis": [
+    makeNotesPage(
+      "Biology",
+      [
+        {
+          heading: "Glycolysis",
+          image: "glycolysis.png",
+          caption: "Simplified diagram of glycolysis",
+          content: `
+          <ul>
+            <li><strong>Glycolysis:</strong> Breaks 1 glucose (6C) into 2 {{2}} (3C). It is the first stage of cellular respiration.</li>
+            <li><strong>Location:</strong> It takes place in the {{3}}. It needs no oxygen and no organelles.</li>
+            <li><strong>Net yield:</strong> 2 ATP and {{1}} {{4}}.</li>
+            <li><strong>Energy investment phase:</strong> Glucose is phosphorylated and split into two 3-carbon sugars (G3P). This phase costs 2 ATP.</li>
+            <li><strong>Energy payoff phase:</strong> G3P is oxidized to pyruvate, making NADH and 4 ATP.</li>
+            <li><strong>Net ATP:</strong> The payoff phase runs {{8}} per glucose, once for each G3P. That is why it makes 4 ATP, not 2. After subtracting the 2 ATP invested, the net is +2 ATP.</li>
+            <li><strong>{{9}}:</strong> An enzyme moves a phosphate directly from a substrate to {{10}}. This is how glycolysis makes ATP, and it doesn't use the electron transport chain.</li>
+            <li><strong>Redox:</strong> Glucose is oxidized and {{11}} is reduced to NADH. NADH carries electrons to the electron transport chain later.</li>
+            <li><strong>Evolution:</strong> The pathway is nearly universal and doesn't need oxygen or mitochondria. This suggests it is ancient and shared by common ancestry.</li>
+          </ul>
+        `,
+        blanks: [
+          { id: 1, correctAnswer: "2", wrongOptions: ["1", "3", "4"] },
+          { id: 2, correctAnswer: "pyruvate", wrongOptions: ["glucose", "G3P", "lactate"] },
+          { id: 3, correctAnswer: "cytosol", wrongOptions: ["mitochondrial matrix", "nucleus", "inner mitochondrial membrane"] },
+          { id: 4, correctAnswer: "NADH", wrongOptions: ["FADH₂", "NADPH", "ATP"] },
+          { id: 8, correctAnswer: "twice", wrongOptions: ["once", "three times", "four times"] },
+          { id: 9, correctAnswer: "Substrate-level phosphorylation", wrongOptions: ["Oxidative phosphorylation", "Photophosphorylation", "Chemiosmosis"] },
+          { id: 10, correctAnswer: "ADP", wrongOptions: ["ATP", "NAD⁺", "AMP"] },
+          { id: 11, correctAnswer: "NAD⁺", wrongOptions: ["NADH", "ADP", "FAD"] },
+        ]
+        },
+        {
+          heading: "Pyruvate Oxidation",
+          image: "pyruvate_oxidation.png",
+          caption: "Diagram of pyruvate oxidation",
+          content: `
+          <ul>
+            <li><strong>Location:</strong> Glycolysis makes pyruvate in the {{1}}, but pyruvate oxidation takes place in the {{2}} (in eukaryotes). Pyruvate must first cross the inner mitochondrial membrane.</li>
+            <li><strong>Step 1:</strong> A carboxyl group is removed from pyruvate and released as {{3}}, leaving a two-carbon molecule.</li>
+            <li><strong>Step 2:</strong> The two-carbon molecule is oxidized. The electrons it loses are picked up by {{4}}, forming {{5}}.</li>
+            <li><strong>Step 3:</strong> The oxidized two-carbon molecule, an acetyl group, attaches to {{6}} to form {{7}}. This carrier molecule delivers the acetyl group to the citric acid cycle.</li>
+            <li><strong>Enzyme complex:</strong> The {{8}} carries out these steps. It is also a key regulation point, because it controls how much acetyl CoA enters the citric acid cycle.</li>
+            <li><strong>Per glucose:</strong> The two pyruvates from glycolysis become {{9}} acetyl CoA. {{10}} carbons are released as CO₂, out of the six in glucose. The step also makes 2 NADH from NAD⁺.</li>
+          </ul>
+        `,
+        blanks: [
+          { id: 1, correctAnswer: "cytoplasm", wrongOptions: ["mitochondrial matrix", "nucleus", "inner mitochondrial membrane"] },
+          { id: 2, correctAnswer: "mitochondrial matrix", wrongOptions: ["cytoplasm", "intermembrane space", "nucleus"] },
+          { id: 3, correctAnswer: "carbon dioxide", wrongOptions: ["oxygen", "water", "lactate"] },
+          { id: 4, correctAnswer: "NAD⁺", wrongOptions: ["NADH", "FAD", "ADP"] },
+          { id: 5, correctAnswer: "NADH", wrongOptions: ["NAD⁺", "FADH₂", "ATP"] },
+          { id: 6, correctAnswer: "coenzyme A (CoA)", wrongOptions: ["ATP", "NADH", "acetate"] },
+          { id: 7, correctAnswer: "acetyl CoA", wrongOptions: ["pyruvate", "citrate", "oxaloacetate"] },
+          { id: 8, correctAnswer: "pyruvate dehydrogenase complex", wrongOptions: ["ATP synthase", "phosphofructokinase", "citrate synthase"] },
+          { id: 9, correctAnswer: "two", wrongOptions: ["one", "three", "six"] },
+          { id: 10, correctAnswer: "Two", wrongOptions: ["One", "Three", "Six"] }
+        ]
+        },
+        {
+          heading: "Krebs Cycle",
+          image: "krebs_cycle.png",
+          caption: "Diagram of Krebs cycle",
+          content: `
+          <ul>
+            <li><strong>Other names:</strong> The Krebs cycle is also called the {{1}} and the TCA (tricarboxylic acid) cycle.</li>
+            <li><strong>Location:</strong> It takes place in the {{2}}, the innermost compartment of the mitochondrion.</li>
+            <li><strong>Position:</strong> It comes after glycolysis and the pyruvate-to-acetyl CoA step.</li>
+            <li><strong>Main purpose:</strong> It produces the electron carriers {{4}} and {{5}}, plus a small amount of ATP/GTP.</li>
+            <li><strong>Linking step:</strong> Each pyruvate loses one CO₂, is oxidized (making NADH), and joins coenzyme A to form acetyl CoA.</li>
+            <li><strong>Step 1:</strong> Acetyl CoA (2C) combines with {{7}} (4C) to form a 6-carbon molecule.</li>
+            <li><strong>Step 2:</strong> The 6-carbon molecule is rearranged (an isomerization).</li>
+            <li><strong>Steps 3 and 4:</strong> Each step releases CO₂ and makes NADH.</li>
+            <li><strong>Step 5:</strong> ATP or GTP is made by {{10}}.</li>
+            <li><strong>Step 6:</strong> FADH₂ is made.</li>
+            <li><strong>Step 7:</strong> The third NADH is made, and the 4-carbon starting molecule is regenerated so the cycle can continue.</li>
+            <li><strong>Yield per acetyl CoA (1 turn):</strong> 3 NADH, 1 FADH₂, 1 ATP/GTP and 2 CO₂.</li>
+            <li><strong>Yield per glucose:</strong> One glucose gives two acetyl CoA, so the cycle turns {{11}}. That gives 6 NADH, 2 FADH₂, 2 ATP/GTP and 4 CO₂. Pyruvate oxidation adds 2 more NADH.</li>
+          </ul>
+        `,
+        blanks: [
+          { id: 1, correctAnswer: "citric acid cycle", wrongOptions: ["Calvin cycle", "urea cycle", "Cori cycle"] },
+          { id: 2, correctAnswer: "mitochondrial matrix", wrongOptions: ["cytoplasm", "intermembrane space", "inner mitochondrial membrane"] },
+          { id: 4, correctAnswer: "NADH", wrongOptions: ["NADPH", "ATP", "pyruvate"] },
+          { id: 5, correctAnswer: "FADH₂", wrongOptions: ["NADH", "ADP", "acetyl CoA"] },
+          { id: 7, correctAnswer: "oxaloacetate", wrongOptions: ["pyruvate", "citrate", "malate"] },
+          { id: 10, correctAnswer: "substrate-level phosphorylation", wrongOptions: ["oxidative phosphorylation", "chemiosmosis", "photophosphorylation"] },
+          { id: 11, correctAnswer: "twice", wrongOptions: ["once", "three times", "four times"] }
+        ]
+          
+        }
+      ]
+    )
+],
+"Cell Communication, Feedback Loops, & Mitosis": [
     makeNotesPage(
       "Biology",
       [
@@ -353,84 +447,61 @@ const topicDefinitions = {
 "Polyatomic Ions": [
   ...[
     // Positive ions
-    {
-      name: "Ammonium",
-      formula: "NH4",
-      charge: "+"
-    },
-    {
-      name: "Hydronium",
-      formula: "H3O",
-      charge: "+"
-    },
+    { name: "Ammonium", formula: "NH4", charge: "+" },
+    { name: "Hydronium", formula: "H3O", charge: "+" },
 
     // Common negative ions
-    {
-      name: "Hydroxide",
-      formula: "OH",
-      charge: "-"
-    },
-    {
-      name: "Nitrate",
-      formula: "NO3",
-      charge: "-"
-    },
-    {
-      name: "Nitrite",
-      formula: "NO2",
-      charge: "-"
-    },
-    {
-      name: "Acetate",
-      formula: "C2H3O2",
-      charge: "-"
-    },
+    { name: "Hydroxide", formula: "OH", charge: "-" },
+    { name: "Nitrate", formula: "NO3", charge: "-" },
+    { name: "Nitrite", formula: "NO2", charge: "-" },
+    { name: "Nitride", formula: "N", charge: "3-" },
+    { name: "Acetate", formula: "C2H3O2", charge: "-" },
+    { name: "Thiocyanate", formula: "SCN", charge: "-" },
+    { name: "Cyanide", formula: "CN", charge: "-" },
 
     // Carbon-containing ions
-    {
-      name: "Carbonate",
-      formula: "CO3",
-      charge: "2-"
-    },
-    {
-      name: "Hydrogen carbonate (bicarbonate)",
-      formula: "HCO3",
-      charge: "-"
-    },
+    { name: "Carbonate", formula: "CO3", charge: "2-" },
+    { name: "Hydrogen carbonate (bicarbonate)", formula: "HCO3", charge: "-" },
+    { name: "Oxalate", formula: "C2O4", charge: "2-" },
 
     // Sulfur-containing ions
-    {
-      name: "Sulfate",
-      formula: "SO4",
-      charge: "2-"
-    },
-    {
-      name: "Sulfite",
-      formula: "SO3",
-      charge: "2-"
-    },
-    {
-      name: "Hydrogen sulfate (bisulfate)",
-      formula: "HSO4",
-      charge: "-"
-    },
+    { name: "Sulfate", formula: "SO4", charge: "2-" },
+    { name: "Sulfite", formula: "SO3", charge: "2-" },
+    { name: "Hydrogen sulfate (bisulfate)", formula: "HSO4", charge: "-" },
 
     // Phosphorus-containing ions
-    {
-      name: "Phosphate",
-      formula: "PO4",
-      charge: "3-"
-    },
-    {
-      name: "Hydrogen phosphate",
-      formula: "HPO4",
-      charge: "2-"
-    },
-    {
-      name: "Dihydrogen phosphate",
-      formula: "H2PO4",
-      charge: "-"
-    }
+    { name: "Phosphate", formula: "PO4", charge: "3-" },
+    { name: "Hydrogen phosphate", formula: "HPO4", charge: "2-" },
+    { name: "Dihydrogen phosphate", formula: "H2PO4", charge: "-" },
+    { name: "Phosphite", formula: "PO3", charge: "3-" },
+    { name: "Phosphide", formula: "P", charge: "3-" },
+
+    // Chlorine-containing ions
+    { name: "Perchlorate", formula: "ClO4", charge: "-" },
+    { name: "Chlorate", formula: "ClO3", charge: "-" },
+    { name: "Chlorite", formula: "ClO2", charge: "-" },
+    { name: "Hypochlorite", formula: "ClO", charge: "-" },
+    { name: "Chloride", formula: "Cl", charge: "-" },
+
+    // Bromine-containing ions
+    { name: "Perbromate", formula: "BrO4", charge: "-" },
+    { name: "Bromate", formula: "BrO3", charge: "-" },
+    { name: "Bromite", formula: "BrO2", charge: "-" },
+    { name: "Hypobromite", formula: "BrO", charge: "-" },
+    { name: "Bromide", formula: "Br", charge: "-" },
+
+    // Iodine-containing ions
+    { name: "Periodate", formula: "IO4", charge: "-" },
+    { name: "Iodate", formula: "IO3", charge: "-" },
+    { name: "Iodite", formula: "IO2", charge: "-" },
+    { name: "Hypoiodite", formula: "IO", charge: "-" },
+    { name: "Iodide", formula: "I", charge: "-" },
+
+    // Transition metal-containing ions
+    { name: "Chromate", formula: "CrO4", charge: "2-" },
+    { name: "Dichromate", formula: "Cr2O7", charge: "2-" },
+    { name: "Permanganate", formula: "MnO4", charge: "-" },
+    { name: "Manganate", formula: "MnO4", charge: "2-" }
   ].map(({ name, formula, charge }) => () => ({
     type: "text",
     question: `What is the formula for the ${name.toLowerCase()} ion?`,
