@@ -24,8 +24,6 @@ function makeQuestion(questionText, correctAnswer, wrongAnswers, explanationText
     explanation: explanationText
   };
 }
-
-// Helper to build a comprehensive single-page study notes guide supporting text, LaTeX, and optional images per section
 function makeNotesPage(title, sectionsConfig) {
   return {
     type: "notes-page",
@@ -334,6 +332,51 @@ const topicDefinitions = {
           ]
           
         }
+      ]
+    )
+],
+"Meiosis": [
+    makeNotesPage(
+      "Biology",
+      [
+        {
+          heading: "Meiosis",
+          image: "meiosis_diagram.png",
+          content: `
+            <ul>
+              <li><strong>Purpose:</strong> Meiosis makes {{1}} (gametes) for sexual reproduction. One {{2}} cell becomes four {{3}} cells, each with half the original number of chromosomes.</li>
+              <li><strong>Two divisions:</strong> DNA is copied once, during {{4}}. It is followed by {{5}} rounds of division, called meiosis I and meiosis II.</li>
+              <li><strong>Prophase I:</strong> Homologous chromosomes pair up and form {{6}} (tetrads). {{7}} occurs, so non-sister chromatids swap sections of DNA at points called chiasmata. This phase is much longer than prophase in mitosis.</li>
+              <li><strong>Metaphase I:</strong> Homologous pairs line up along the metaphase plate. Each pair's orientation is random, which is called {{8}}.</li>
+              <li><strong>Anaphase I:</strong> {{9}} homologous chromosomes are pulled to opposite poles. The sister chromatids stay joined at the centromere.</li>
+              <li><strong>Telophase I and cytokinesis:</strong> The cell splits into two cells. Each is {{10}} (one chromosome from each pair), but each chromosome still has two sister chromatids.</li>
+              <li><strong>Between divisions:</strong> The DNA is {{11}} copied again before meiosis II.</li>
+              <li><strong>Metaphase II:</strong> Chromosomes line up individually at the cell's center. This looks like metaphase in {{12}}.</li>
+              <li><strong>Anaphase II:</strong> {{13}} chromatids separate and are pulled to opposite poles.</li>
+              <li><strong>Telophase II and cytokinesis:</strong> The result is four {{14}} cells that are genetically different from each other and from the parent cell.</li>
+              <li><strong>Sources of variation:</strong> Crossing over, independent assortment, and the random joining of gametes at {{15}} all increase genetic diversity.</li>
+              <li><strong>Nondisjunction:</strong> If chromosomes or chromatids fail to separate, gametes end up with the wrong number of chromosomes. An example is trisomy 21, which causes {{16}} syndrome.</li>
+            </ul>
+          `,
+          blanks: [
+            { id: 1, correctAnswer: "sex cells", wrongOptions: ["somatic cells", "stem cells", "daughter cells"] },
+            { id: 2, correctAnswer: "diploid", wrongOptions: ["haploid", "triploid", "polyploid"] },
+            { id: 3, correctAnswer: "haploid", wrongOptions: ["diploid", "triploid", "identical"] },
+            { id: 4, correctAnswer: "interphase", wrongOptions: ["prophase I", "metaphase I", "telophase II"] },
+            { id: 5, correctAnswer: "two", wrongOptions: ["one", "three", "four"] },
+            { id: 6, correctAnswer: "bivalents", wrongOptions: ["chiasmata", "kinetochores", "centrosomes"] },
+            { id: 7, correctAnswer: "Crossing over", wrongOptions: ["Cytokinesis", "Replication", "Nondisjunction"] },
+            { id: 8, correctAnswer: "independent assortment", wrongOptions: ["crossing over", "nondisjunction", "amplification"] },
+            { id: 9, correctAnswer: "Homologous", wrongOptions: ["Sister", "Identical", "Daughter"] },
+            { id: 10, correctAnswer: "haploid", wrongOptions: ["diploid", "identical to the parent", "tetraploid"] },
+            { id: 11, correctAnswer: "not", wrongOptions: ["partially", "always", "twice"] },
+            { id: 12, correctAnswer: "mitosis", wrongOptions: ["metaphase I", "interphase", "G0 phase"] },
+            { id: 13, correctAnswer: "Sister", wrongOptions: ["Homologous", "Non-sister", "Daughter"] },
+            { id: 14, correctAnswer: "haploid", wrongOptions: ["diploid", "identical", "somatic"] },
+            { id: 15, correctAnswer: "fertilization", wrongOptions: ["replication", "cytokinesis", "transduction"] },
+            { id: 16, correctAnswer: "Down", wrongOptions: ["Turner", "Klinefelter", "Cystic fibrosis"] }
+        ]
+        },
       ]
     )
 ],
